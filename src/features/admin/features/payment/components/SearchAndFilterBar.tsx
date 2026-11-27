@@ -1,10 +1,12 @@
 import { useState } from "react";
+import AddNewPaymentInvoice from "./AddNewPaymentInvoice";
 function SearchAndFilterBar({
   searchSection,
 }: {
   searchSection: string;
 }): React.ReactElement {
   const [renderFilterBar, setRenderFilterBar] = useState<boolean>(false);
+  const [renderAddNewInvoice, setRenderAddNewINvoice] = useState<boolean>(true);
   return (
     <>
       <div className="w-full mt-10  flex pt-7.5 pb-7.5 pl-2.5 pr-2.5 bg-[#FFFFFF]">
@@ -53,6 +55,11 @@ function SearchAndFilterBar({
           className="w-full h-screen fixed bodyMaxSizing bg-[#41404028] top-0 left-0 right-0"
           onClick={() => setRenderFilterBar(!renderFilterBar)}
         ></div>
+      )}
+      {renderAddNewInvoice && (
+        <div className="w-full h-screen fixed bodyMaxSizing bg-[#41404028] top-0 left-0 right-0 z-50">
+          <AddNewPaymentInvoice />
+        </div>
       )}
     </>
   );
