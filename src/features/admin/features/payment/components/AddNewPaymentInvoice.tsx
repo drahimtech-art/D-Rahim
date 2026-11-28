@@ -1,11 +1,68 @@
 import closeIcon from "/images/icons/Close.png";
 import loadingAnimationLogo from "/images/loadinAnimationLogo.png";
 import nairaIcon from "/images/icons/naira-icon.png";
+import { useState } from "react";
+import { postUploadNewServicePaymentInvoice } from "../api/Api";
 function AddNewPaymentInvoice({
   closePopUp,
 }: {
   closePopUp: (boolean: boolean) => void;
 }): React.ReactElement {
+  const [clientName, setClientName] = useState<string>("");
+  const [clientEmail, setClientEmail] = useState<string>("");
+  const [serviceType, setServiceType] = useState<string>("");
+  const [amount, setAmount] = useState<string>("");
+  //
+  const [isRequstSent, setIsRequstSent] = useState<boolean>(false);
+  //
+  function validateEmail(e: string) {
+    if (typeof e !== "string") return false;
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regex.test(e.trim());
+  }
+  //
+  function handlePostUploadNewPayment() {
+    if (isRequstSent) return;
+    setIsRequstSent(true);
+    if (
+      clientName.length < 2 ||
+      clientEmail.length < 3 ||
+      serviceType.length < 3
+    )
+      return (
+        alert("Can't create invoice one ore more filed missing"),
+        setIsRequstSent(false)
+      );
+    if (!validateEmail(clientEmail))
+      return (
+        alert("Can't create invoice please enter a valide email"),
+        setIsRequstSent(false)
+      );
+    if (!Number(amount))
+      return (
+        alert(
+          'Can\'t create invoice amount must be a number eg 1000 with no "," in between',
+        ),
+        setIsRequstSent(false)
+      );
+    postUploadNewServicePaymentInvoice({
+      clientName,
+      clientEmail,
+      serviceType,
+      amount: Number(amount),
+    })
+      .then((res) => {
+        console.log(res);
+        alert(res.message);
+        setIsRequstSent(false);
+        closePopUp(false);
+      })
+      .catch((err) => {
+        console.warn(err);
+        alert(`${err}`);
+        setIsRequstSent(false);
+      });
+  }
   return (
     <div className="w-full h-full flex justify-center items-center">
       <article className=" w-[90%] max-w-[1600px] max-h-[800px] h-[95%] overflow-hidden rounded-[50px] p-12.5 pb-0 bg-[#FFFFFF] ">
@@ -38,8 +95,10 @@ function AddNewPaymentInvoice({
                 <h5 className="font-inter font-medium text-[24px]">Name</h5>
                 <input
                   className="w-full h-[60px] text-[#3C3C43] font-inter text-[16px] font-medium border border-[#56D566] rounded-[12px] p-2"
-                  value={""}
-                  onChange={() => {}}
+                  value={clientName}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    setClientName(e.target.value);
+                  }}
                 ></input>
               </section>
               {/**Email Address */}
@@ -49,8 +108,10 @@ function AddNewPaymentInvoice({
                 </h5>
                 <input
                   className="w-full h-[60px] text-[#3C3C43] font-inter text-[16px] font-medium border border-[#56D566] rounded-[12px] p-2"
-                  value={""}
-                  onChange={() => {}}
+                  value={clientEmail}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                    setClientEmail(e.target.value)
+                  }
                 ></input>
               </section>
               {/**Service */}
@@ -58,8 +119,10 @@ function AddNewPaymentInvoice({
                 <h5 className="font-inter font-medium text-[24px]">Service</h5>
                 <input
                   className="w-full h-[60px] text-[#3C3C43] font-inter text-[16px] font-medium border border-[#56D566] rounded-[12px] p-2"
-                  value={""}
-                  onChange={() => {}}
+                  value={serviceType}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                    setServiceType(e.target.value)
+                  }
                 ></input>
               </section>
               {/**Amount */}
@@ -69,8 +132,10 @@ function AddNewPaymentInvoice({
                   <img className="w-fit h-fit " src={nairaIcon}></img>
                   <input
                     className="w-full h-[60px] text-[#3C3C43] font-inter text-[16px] font-medium  p-2 pl-0"
-                    value={""}
-                    onChange={() => {}}
+                    value={amount}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                      setAmount(e.target.value)
+                    }
                   ></input>
                 </div>
               </section>
@@ -87,7 +152,10 @@ function AddNewPaymentInvoice({
                   </button>
                   <button
                     className="pointer flex w-37.5 gap-2 pl-2 bg-button-bgGreen border-button-bgGreen  pr-2 pt-1.5 pb-1.5 text-[#FFFFFF] justify-center items-center border  rounded-[30px]"
-                    onClick={() => {}}
+                    onClick={handlePostUploadNewPayment}
+                    style={{
+                      cursor: isRequstSent ? "not-allowed" : "pointer",
+                    }}
                   >
                     <h5 className="font-inter font-normal text-[16px]">
                       Process
