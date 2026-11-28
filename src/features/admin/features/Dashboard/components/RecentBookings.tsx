@@ -13,7 +13,7 @@ function RecentBookings({
     setSearchParems({ page: "bookings" });
   }
   return (
-    <section className="w-full h-full bg-[#FFFFFF] rounded-[20px] p-4">
+    <section className="w-[40%] h-full bg-[#FFFFFF] rounded-[20px] p-4">
       <article className="w-full h-full ">
         {/**head */}
         <section className="w-full h-fit pt-2  flex">

@@ -160,11 +160,11 @@ function Dashboard() {
           filterDateList={filterDateList}
           servicePaymentDataList={servicePayment}
         />
-        <Alert />
+        <RecentBookings recentBookings={recentBookings} />
       </article>
       {/**end content */}
       <div className="grid grid-cols-2 w-full h-68.5 gap-6.75">
-        <RecentBookings recentBookings={recentBookings} />
+        <Alert />
       </div>
     </article>
   );

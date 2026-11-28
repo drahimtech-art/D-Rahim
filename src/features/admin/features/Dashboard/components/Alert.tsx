@@ -1,7 +1,7 @@
 import jobInquiresIcon from "/images/icons/BriefcaseLight_icon.png";
 function Alert() {
   return (
-    <section className="w-[40%] h-full bg-[#FFFFFF] rounded-[20px] p-4">
+    <section className="w-full h-full bg-[#FFFFFF] rounded-[20px] p-4">
       <article className="w-full h-full ">
         {/**head */}
         <section className="w-full h-fit p-2  flex">

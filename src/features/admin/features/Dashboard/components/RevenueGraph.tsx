@@ -14,6 +14,7 @@ function RevenueGraph({
   const canvasGraphObject = useRef<GraphObject | null>(null);
   const parentRef = useRef<HTMLDivElement | null>(null);
   const [isIncress, setIsIncress] = useState<boolean>(true);
+  console.log(setIsIncress);
   const [totalAmountRevenueWeekly, setTotalAmountRevenueWeekly] =
     useState<number>(0);
   const [allStaticGraphData, setAllStaticGraphData] = useState<
