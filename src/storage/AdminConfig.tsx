@@ -22,6 +22,10 @@ export interface BookingData {
   __v: number;
 }
 export interface ServicePayment {
+  amount: number;
+  date: string;
+}
+export interface ServicePaymentList {
   invoiceYear: string;
   invoiceIndex: number;
   clientName: string;

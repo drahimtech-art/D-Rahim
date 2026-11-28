@@ -107,7 +107,9 @@ function RevenueGraph({
           monthDay: `${filterDateList[i].split(" ")[1]} ${filterDateList[i].split(" ")[2]}`,
         };
         allGraphData.push(data);
-        formatedGraphData.push(data);
+        if (formatedGraphData.length < 7) {
+          formatedGraphData.push(data);
+        }
       }
     }
     (() => {
