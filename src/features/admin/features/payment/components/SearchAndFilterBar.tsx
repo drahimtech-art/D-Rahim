@@ -1,13 +1,113 @@
 import { useState } from "react";
 import AddNewPaymentInvoice from "./AddNewPaymentInvoice";
+import type { ServicePaymentList } from "../../../../../storage/AdminConfig";
 function SearchAndFilterBar({
   searchSection,
+  setServicePaymentList,
+  constServicePaymentList,
+  setConstServicePaymentList,
+  setGlobalServicePaymentList,
 }: {
   searchSection: string;
+  setServicePaymentList: React.Dispatch<
+    React.SetStateAction<ServicePaymentList[]>
+  >;
+  constServicePaymentList: ServicePaymentList[];
+  setConstServicePaymentList: React.Dispatch<
+    React.SetStateAction<ServicePaymentList[]>
+  >;
+  setGlobalServicePaymentList: React.Dispatch<
+    React.SetStateAction<ServicePaymentList[]>
+  >;
 }): React.ReactElement {
   const [renderFilterBar, setRenderFilterBar] = useState<boolean>(false);
   const [renderAddNewInvoice, setRenderAddNewInvoice] =
     useState<boolean>(false);
+  //
+  const [searchWordsList, setSearchWordsList] = useState<string>("");
+  const [filterStatus, setFilterStatus] = useState<
+    "Pending" | "Confirmed" | "Failed" | "All"
+  >("All");
+  //
+  //
+  function cheackIfEnterIsClickedOnSearch(e: any) {
+    const key: string = e.key;
+    if (key === "Enter") {
+      handleServicePaymentListApiFetch(false, filterStatus);
+    }
+  }
+  function handleServicePaymentListApiFetch(
+    _: boolean,
+    status?: "Pending" | "Confirmed" | "Failed" | "All",
+  ) {
+    /*
+    getProjectData({
+      searchWordsList,
+      filterStatus: status ? status : filterStatus,
+    })
+      .then((res) => {
+        if (!isFirstFetch) {
+          //alert(res.message);
+        }
+        setServicePaymentList(res.data);
+        setIsFilterRequstSent(false);
+      })
+      .catch((error) => {
+        console.warn(error);
+        setIsFilterRequstSent(false);
+      });
+      */
+    const filtedList: ServicePaymentList[] = [];
+    console.log(searchWordsList);
+    for (let i = 0; i < constServicePaymentList.length; i++) {
+      if (searchWordsList.trim().length > 0) {
+        if (
+          constServicePaymentList[i].invoiceYear
+            .trim()
+            .toLocaleLowerCase()
+            .includes(searchWordsList.trim().toLocaleLowerCase()) ||
+          constServicePaymentList[i].invoiceIndex
+            .toString()
+            .trim()
+            .toLocaleLowerCase()
+            .includes(searchWordsList.trim().toLocaleLowerCase()) ||
+          constServicePaymentList[i].amount
+            .toString()
+            .trim()
+            .toLocaleLowerCase()
+            .includes(searchWordsList.trim().toLocaleLowerCase()) ||
+          constServicePaymentList[i].clientEmail
+            .trim()
+            .toLocaleLowerCase()
+            .includes(searchWordsList.trim().toLocaleLowerCase()) ||
+          constServicePaymentList[i].clientName
+            .trim()
+            .toLocaleLowerCase()
+            .includes(searchWordsList.trim().toLocaleLowerCase()) ||
+          new Date(constServicePaymentList[i].date)
+            .toDateString()
+            .trim()
+            .toLocaleLowerCase()
+            .includes(searchWordsList.trim().toLocaleLowerCase())
+        ) {
+          if (status === "All") {
+            filtedList.push(constServicePaymentList[i]);
+          } else if (constServicePaymentList[i].paymentStatus === status) {
+            filtedList.push(constServicePaymentList[i]);
+          }
+        }
+      } else {
+        if (status === "All") {
+          filtedList.push(constServicePaymentList[i]);
+        } else if (constServicePaymentList[i].paymentStatus === status) {
+          filtedList.push(constServicePaymentList[i]);
+        }
+      }
+    }
+    setServicePaymentList(filtedList);
+  }
+  //
+
   return (
     <>
       <div className="w-full mt-10  flex pt-7.5 pb-7.5 pl-2.5 pr-2.5 bg-[#FFFFFF]">
@@ -16,6 +116,9 @@ function SearchAndFilterBar({
           <input
             className="w-full h-full pl-2"
             placeholder={`Search ${searchSection ? searchSection : "...."}...`}
+            value={searchWordsList}
+            onChange={(e) => setSearchWordsList(e.target.value)}
+            onKeyDown={cheackIfEnterIsClickedOnSearch}
           ></input>
         </span>
         {/** */}
@@ -62,7 +165,12 @@ function SearchAndFilterBar({
       )}
       {renderAddNewInvoice && (
         <div className="w-full h-screen fixed bodyMaxSizing bg-[#41404028] top-0 left-0 right-0 z-50">
-          <AddNewPaymentInvoice closePopUp={setRenderAddNewInvoice} />
+          <AddNewPaymentInvoice
+            setConstServicePaymentList={setConstServicePaymentList}
+            setServicePaymentList={setServicePaymentList}
+            closePopUp={setRenderAddNewInvoice}
+            setGlobalServicePaymentList={setGlobalServicePaymentList}
+          />
         </div>
       )}
     </>

@@ -3,10 +3,23 @@ import loadingAnimationLogo from "/images/loadinAnimationLogo.png";
 import nairaIcon from "/images/icons/naira-icon.png";
 import { useState } from "react";
 import { postUploadNewServicePaymentInvoice } from "../api/Api";
+import type { ServicePaymentList } from "../../../../../storage/AdminConfig";
 function AddNewPaymentInvoice({
   closePopUp,
+  setConstServicePaymentList,
+  setServicePaymentList,
+  setGlobalServicePaymentList,
 }: {
   closePopUp: (boolean: boolean) => void;
+  setConstServicePaymentList: React.Dispatch<
+    React.SetStateAction<ServicePaymentList[]>
+  >;
+  setServicePaymentList: React.Dispatch<
+    React.SetStateAction<ServicePaymentList[]>
+  >;
+  setGlobalServicePaymentList: React.Dispatch<
+    React.SetStateAction<ServicePaymentList[]>
+  >;
 }): React.ReactElement {
   const [clientName, setClientName] = useState<string>("");
   const [clientEmail, setClientEmail] = useState<string>("");
@@ -54,6 +67,15 @@ function AddNewPaymentInvoice({
       .then((res) => {
         console.log(res);
         alert(res.message);
+        setConstServicePaymentList((prevList) => {
+          return [res.paymentInvoice, ...prevList];
+        });
+        setServicePaymentList((prevList) => {
+          return [res.paymentInvoice, ...prevList];
+        });
+        setGlobalServicePaymentList((prevList) => {
+          return [res.paymentInvoice, ...prevList];
+        });
         setIsRequstSent(false);
         closePopUp(false);
       })

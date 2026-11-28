@@ -37,6 +37,7 @@ export interface ServicePaymentList {
   createdAt: Date;
   updatedAt: Date;
   __v: number;
+  _id: string;
 }
 interface AdminConfigType {
   filterDateList: string[];
@@ -50,8 +51,10 @@ interface AdminConfigType {
   >;
   servicePayment: ServicePayment[];
   setServicePayment: React.Dispatch<React.SetStateAction<ServicePayment[]>>;
-  servicePaymentList: ServicePayment[];
-  setServicePaymentList: React.Dispatch<React.SetStateAction<ServicePayment[]>>;
+  servicePaymentList: ServicePaymentList[];
+  setServicePaymentList: React.Dispatch<
+    React.SetStateAction<ServicePaymentList[]>
+  >;
   adminProfileData: AdminProfile | undefined;
   setAdminProfileData: React.Dispatch<
     React.SetStateAction<AdminProfile | undefined>
@@ -154,7 +157,7 @@ function AdminConfigProvider({
   //
   const [servicePayment, setServicePayment] = useState<ServicePayment[]>([]);
   const [servicePaymentList, setServicePaymentList] = useState<
-    ServicePayment[]
+    ServicePaymentList[]
   >([]);
   //
   const [adminProfileData, setAdminProfileData] = useState<

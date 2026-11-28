@@ -63,6 +63,7 @@ export function postUploadNewServicePaymentInvoice({
 }): Promise<{
   ok: boolean;
   message: string;
+  paymentInvoice: ServicePaymentList;
 }> {
   return new Promise((resolve, reject) => {
     const CLIENT_KEY = "CLIENT_KEY";
