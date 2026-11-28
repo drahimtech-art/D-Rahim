@@ -6,7 +6,8 @@ function SearchAndFilterBar({
   searchSection: string;
 }): React.ReactElement {
   const [renderFilterBar, setRenderFilterBar] = useState<boolean>(false);
-  const [renderAddNewInvoice, setRenderAddNewINvoice] = useState<boolean>(true);
+  const [renderAddNewInvoice, setRenderAddNewInvoice] =
+    useState<boolean>(false);
   return (
     <>
       <div className="w-full mt-10  flex pt-7.5 pb-7.5 pl-2.5 pr-2.5 bg-[#FFFFFF]">
@@ -44,10 +45,13 @@ function SearchAndFilterBar({
               </article>
             )}
           </div>
-          <span className="flex w-37.5 gap-2 pl-2 bg-primary-green pr-2 pt-1.5 pb-1.5 text-[#FFFFFF] justify-center items-center border border-gray-500 rounded-[30px]">
+          <button
+            className="flex w-37.5 gap-2 pl-2 pointer bg-primary-green pr-2 pt-1.5 pb-1.5 text-[#FFFFFF] justify-center items-center border border-gray-500 rounded-[30px]"
+            onClick={() => setRenderAddNewInvoice(!renderAddNewInvoice)}
+          >
             <i className="fa fa-plus text-[18px] "></i>
             <h5 className="font-inter font-normal text-[16px]">Add New</h5>
-          </span>
+          </button>
         </div>
       </div>
       {renderFilterBar && (
@@ -58,7 +62,7 @@ function SearchAndFilterBar({
       )}
       {renderAddNewInvoice && (
         <div className="w-full h-screen fixed bodyMaxSizing bg-[#41404028] top-0 left-0 right-0 z-50">
-          <AddNewPaymentInvoice />
+          <AddNewPaymentInvoice closePopUp={setRenderAddNewInvoice} />
         </div>
       )}
     </>

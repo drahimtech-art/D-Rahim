@@ -1,7 +1,11 @@
 import closeIcon from "/images/icons/Close.png";
 import loadingAnimationLogo from "/images/loadinAnimationLogo.png";
 import nairaIcon from "/images/icons/naira-icon.png";
-function AddNewPaymentInvoice(): React.ReactElement {
+function AddNewPaymentInvoice({
+  closePopUp,
+}: {
+  closePopUp: (boolean: boolean) => void;
+}): React.ReactElement {
   return (
     <div className="w-full h-full flex justify-center items-center">
       <article className=" w-[90%] max-w-[1600px] max-h-[800px] h-[95%] overflow-hidden rounded-[50px] p-12.5 pb-0 bg-[#FFFFFF] ">
@@ -12,12 +16,7 @@ function AddNewPaymentInvoice(): React.ReactElement {
             </h5>
             <span className="ml-auto  flex justify-center w-[70px]">
               <div className="pointer bg-white  absolute top-0 p-3.5 transition-all hover:bg-transparent  z-10 right-0">
-                <button
-                  className="pointer "
-                  onClick={() => {
-                    /*closePopUp(false)*/
-                  }}
-                >
+                <button className="pointer " onClick={() => closePopUp(false)}>
                   <img className="w-[40px] h-[40px]" src={closeIcon}></img>
                 </button>
               </div>
@@ -80,9 +79,7 @@ function AddNewPaymentInvoice(): React.ReactElement {
                 <div className="ml-auto flex gap-[20px]">
                   <button
                     className="pointer flex w-37.5 gap-2 pl-2 bg-[#f3126149] border-button-bgGreen  pr-2 pt-1.5 pb-1.5 text-[#FFFFFF] justify-center items-center border  rounded-[30px]"
-                    onClick={() => {
-                      /*closePopUp(false)*/
-                    }}
+                    onClick={() => closePopUp(false)}
                   >
                     <h5 className="font-inter font-normal text-black">
                       Cancel
