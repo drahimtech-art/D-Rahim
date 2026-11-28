@@ -31,8 +31,12 @@ export interface ServicePaymentList {
   clientName: string;
   clientEmail: string;
   serviceType: string;
+  paymentStatus: "Pending" | "Confirmed" | "Failed";
   amount: number;
   date: string;
+  createdAt: Date;
+  updatedAt: Date;
+  __v: number;
 }
 interface AdminConfigType {
   filterDateList: string[];
@@ -46,6 +50,8 @@ interface AdminConfigType {
   >;
   servicePayment: ServicePayment[];
   setServicePayment: React.Dispatch<React.SetStateAction<ServicePayment[]>>;
+  servicePaymentList: ServicePayment[];
+  setServicePaymentList: React.Dispatch<React.SetStateAction<ServicePayment[]>>;
   adminProfileData: AdminProfile | undefined;
   setAdminProfileData: React.Dispatch<
     React.SetStateAction<AdminProfile | undefined>
@@ -94,6 +100,8 @@ const AdminConfigContextData = createContext<AdminConfigType>({
   setAnalyticsDataList: () => {},
   servicePayment: [],
   setServicePayment: () => {},
+  servicePaymentList: [],
+  setServicePaymentList: () => {},
   adminProfileData: undefined,
   setAdminProfileData: () => {},
   bookingsDataList: [],
@@ -145,6 +153,9 @@ function AdminConfigProvider({
   >([]);
   //
   const [servicePayment, setServicePayment] = useState<ServicePayment[]>([]);
+  const [servicePaymentList, setServicePaymentList] = useState<
+    ServicePayment[]
+  >([]);
   //
   const [adminProfileData, setAdminProfileData] = useState<
     AdminProfile | undefined
@@ -183,6 +194,8 @@ function AdminConfigProvider({
         setAnalyticsDataList,
         servicePayment,
         setServicePayment,
+        servicePaymentList,
+        setServicePaymentList,
         adminProfileData,
         setAdminProfileData,
         bookingsDataList,
