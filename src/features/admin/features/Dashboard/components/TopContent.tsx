@@ -10,12 +10,14 @@ function TopContent({
   pageViewed,
   bouncedBackUsers,
   returningUsers,
+  totalRevenueAmount,
 }: {
   liveVistors: number;
   newUsers: number;
   pageViewed: number;
   bouncedBackUsers: number;
   returningUsers: number;
+  totalRevenueAmount: number;
 }) {
   const adminConfigApi = AdminConfigApi();
   const { filterDateRangeText } = adminConfigApi;
@@ -24,6 +26,17 @@ function TopContent({
     setFilterDateText(filterDateRangeText.split(",")[0]);
   }, [filterDateRangeText]);
   console.log(newUsers, returningUsers);
+  function getTensHundredAndThousandCaracter(amount: number): string {
+    if (`${amount}`.length > 0 && `${amount}`.length < 4)
+      return `${amount.toLocaleString().split(",")[0]}H`;
+    if (`${amount}`.length > 3 && `${amount}`.length < 7)
+      return `${amount.toLocaleString().split(",")[0]}K`;
+    if (`${amount}`.length > 6 && `${amount}`.length < 8)
+      return `${amount.toLocaleString().split(",")[0]}M`;
+    if (`${amount}`.length > 8)
+      return `${amount.toLocaleString().split(",")[0]}B`;
+    return `${amount}`;
+  }
   return (
     <article className="w-full h-fit grid grid-cols-4 gap-[29px]">
       {/**content */}
@@ -35,7 +48,10 @@ function TopContent({
         </span>
         <span className="flex w-full items-center gap-3.25">
           <h5 className="font-inter font-semibold text-[#004A3C] text-[24px]">
-            N71,000
+            N
+            {totalRevenueAmount === 0
+              ? "0.00"
+              : getTensHundredAndThousandCaracter(totalRevenueAmount)}
           </h5>
           <img className="w-[24px] h-[24px]" src={walletIcon}></img>
         </span>

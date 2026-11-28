@@ -8,6 +8,7 @@ import { getAnalyticsData } from "../analytics/api/Api";
 import { AdminConfigApi } from "../../../../storage/AdminConfig";
 import { getAdminProfileData } from "../Settings/api/Api";
 import { SocketApi } from "../../../../storage/SocketApi";
+import { getServicePaymentDataFilterByDate } from "../payment/api/Api";
 function Dashboard() {
   const socketApi = SocketApi();
   const { socket } = socketApi;
@@ -17,6 +18,8 @@ function Dashboard() {
     analyticsData,
     setAnalyticsData,
     setAnalyticsDataList,
+    servicePayment,
+    setServicePayment,
     adminProfileData,
     setAdminProfileData,
   } = adminConfigApi;
@@ -25,6 +28,37 @@ function Dashboard() {
   const [recentBookings, setRecentBookings] = useState<
     { clientFullName: number; email: string; createdAt: string }[]
   >([]);
+  //
+  const [totalRevenueAmount, setTotalRevenueAmount] = useState<number>(0);
+  useEffect(() => {
+    let totalAmount: number = 0;
+    for (let i = 0; i < servicePayment.length; i++) {
+      totalAmount += servicePayment[i].amount;
+    }
+    (() => {
+      setTotalRevenueAmount(totalAmount);
+    })();
+  }, [servicePayment]);
+  //
+  function fetchServicePaymentData() {
+    getServicePaymentDataFilterByDate({ dateFilterList: filterDateList })
+      .then((data) => {
+        console.log(data);
+        setServicePayment(data.graphData);
+        if (!isFirstRequstSent) {
+          setIsFirstRequstSent(true);
+        }
+        setIsFetchRequstSent(false);
+      })
+      .catch((error) => {
+        console.warn(`${error}`);
+        if (!isFirstRequstSent) {
+          setIsFirstRequstSent(true);
+        }
+        setIsFetchRequstSent(false);
+      });
+  }
+  //
   function fetchAnalyticsData() {
     if (isFetchRequstSent || filterDateList.length === 0) return;
     setIsFetchRequstSent(true);
@@ -44,6 +78,7 @@ function Dashboard() {
         }
         setIsFetchRequstSent(false);
       });
+    fetchServicePaymentData();
   }
   //
   useEffect(() => {
@@ -53,6 +88,7 @@ function Dashboard() {
     }
     fetchAnalyticsData();
   }, []);
+
   //
 
   //
@@ -116,10 +152,14 @@ function Dashboard() {
         pageViewed={analyticsData.pageViewed}
         bouncedBackUsers={analyticsData.bouncedBackUsers}
         returningUsers={analyticsData.returningUsers}
+        totalRevenueAmount={totalRevenueAmount}
       />
       {/**revenueGraph & alert section */}
       <article className="w-full h-[310px] flex gap-5">
-        <RevenueGraph />
+        <RevenueGraph
+          filterDateList={filterDateList}
+          servicePaymentDataList={servicePayment}
+        />
         <Alert />
       </article>
       {/**end content */}

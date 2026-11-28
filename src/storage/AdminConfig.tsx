@@ -28,6 +28,7 @@ export interface ServicePayment {
   clientEmail: string;
   serviceType: string;
   amount: number;
+  date: string;
 }
 interface AdminConfigType {
   filterDateList: string[];

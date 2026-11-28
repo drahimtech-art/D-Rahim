@@ -44,7 +44,9 @@ function TraficLocation({
     other;
   //
   function returnPercentValueIn100(value: number): number {
-    return Math.round((value / totalSum) * 100);
+    return Math.round((value / totalSum) * 100)
+      ? Math.round((value / totalSum) * 100)
+      : 0;
   }
   return (
     <section className="w-[40%] h-full bg-[#FFFFFF] rounded-[20px] p-4 pr-0">
