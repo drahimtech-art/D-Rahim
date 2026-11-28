@@ -82,7 +82,10 @@ function PopUpCodeValidator(): React.ReactElement {
           "parent-children-err-border-color-red",
         );
         setIsErr(true);
-        setErrMsg(`${err}`);
+        const eMsg = `${err}`.includes("TypeError")
+          ? "Network Error"
+          : `${err}`;
+        setErrMsg(eMsg);
         setIsRequstSent(false);
       });
   }
@@ -155,10 +158,48 @@ function PopUpCodeValidator(): React.ReactElement {
         setIsRequstSent(false);
       })
       .catch((err) => {
-        setErrMsg(`${err}`);
+        const eMsg = `${err}`.includes("TypeError")
+          ? "Network Error"
+          : `${err}`;
+        setErrMsg(eMsg);
         setIsErr(true);
         setIsRequstSent(false);
       });
+  }
+
+  function handleInputCanculeValue(index: number) {
+    console.log("cancule");
+    if (
+      !firstInputRef.current ||
+      !secondInputRef.current ||
+      !thirdInputRef.current ||
+      !fouthInputRef.current ||
+      !fifthInputRef.current
+    )
+      return;
+    if (index === 1 && firstInput.length > 0) {
+      return;
+    } else if (index === 2 && secondInput.length > 0) {
+      return;
+    } else if (index === 3 && thirdInput.length > 0) {
+      return;
+    } else if (index === 4 && fouthInput.length > 0) {
+      return;
+    } else if (index === 5 && fifthInput.length > 0) {
+      return;
+    }
+    if (fifthInput.length === 0) {
+      fouthInputRef.current.focus();
+    }
+    if (fouthInput.length === 0) {
+      thirdInputRef.current.focus();
+    }
+    if (thirdInput.length === 0) {
+      secondInputRef.current.focus();
+    }
+    if (secondInput.length === 0) {
+      firstInputRef.current.focus();
+    }
   }
 
   return (
@@ -186,6 +227,9 @@ function PopUpCodeValidator(): React.ReactElement {
                       e.target.value.split("")[e.target.value.length - 1];
                     setFirstInput(lastValue ? lastValue : "");
                   }}
+                  onKeyDown={(e: React.KeyboardEvent<HTMLElement>) => {
+                    if (e.key === "Backspace") handleInputCanculeValue(1);
+                  }}
                   ref={firstInputRef}
                   style={{
                     cursor: isRequstSent ? "not-allowed" : "text",
@@ -199,6 +243,9 @@ function PopUpCodeValidator(): React.ReactElement {
                     const lastValue =
                       e.target.value.split("")[e.target.value.length - 1];
                     setSecondInput(lastValue ? lastValue : "");
+                  }}
+                  onKeyDown={(e: React.KeyboardEvent<HTMLElement>) => {
+                    if (e.key === "Backspace") handleInputCanculeValue(2);
                   }}
                   ref={secondInputRef}
                   style={{
@@ -214,6 +261,9 @@ function PopUpCodeValidator(): React.ReactElement {
                       e.target.value.split("")[e.target.value.length - 1];
                     setThirdInput(lastValue ? lastValue : "");
                   }}
+                  onKeyDown={(e: React.KeyboardEvent<HTMLElement>) => {
+                    if (e.key === "Backspace") handleInputCanculeValue(3);
+                  }}
                   ref={thirdInputRef}
                   style={{
                     cursor: isRequstSent ? "not-allowed" : "text",
@@ -228,6 +278,9 @@ function PopUpCodeValidator(): React.ReactElement {
                       e.target.value.split("")[e.target.value.length - 1];
                     setFouthInput(lastValue ? lastValue : "");
                   }}
+                  onKeyDown={(e: React.KeyboardEvent<HTMLElement>) => {
+                    if (e.key === "Backspace") handleInputCanculeValue(4);
+                  }}
                   ref={fouthInputRef}
                   style={{
                     cursor: isRequstSent ? "not-allowed" : "text",
@@ -239,10 +292,12 @@ function PopUpCodeValidator(): React.ReactElement {
                   onChange={(e: ChangeEvent<HTMLInputElement>) => {
                     console.log(e);
                     if (isRequstSent) return;
-
                     const lastValue =
                       e.target.value.split("")[e.target.value.length - 1];
                     setFifthInput(lastValue ? lastValue : "");
+                  }}
+                  onKeyDown={(e: React.KeyboardEvent<HTMLElement>) => {
+                    if (e.key === "Backspace") handleInputCanculeValue(5);
                   }}
                   ref={fifthInputRef}
                   style={{
