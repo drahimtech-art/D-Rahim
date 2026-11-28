@@ -45,6 +45,7 @@ function Payment(): React.ReactElement {
         setConstServicePaymentList={setConstServicePaymentList}
         servicePaymentList={servicePayment}
         setServicePaymentList={setServicePayment}
+        setGlobalServicePaymentList={setServicePaymentList}
       />
     </article>
   );

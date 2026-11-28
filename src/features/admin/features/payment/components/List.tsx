@@ -5,12 +5,16 @@ function List({
   servicePaymentList,
   setServicePaymentList,
   setConstServicePaymentList,
+  setGlobalServicePaymentList,
 }: {
   servicePaymentList: ServicePaymentList[];
   setServicePaymentList: React.Dispatch<
     React.SetStateAction<ServicePaymentList[]>
   >;
   setConstServicePaymentList: React.Dispatch<
+    React.SetStateAction<ServicePaymentList[]>
+  >;
+  setGlobalServicePaymentList: React.Dispatch<
     React.SetStateAction<ServicePaymentList[]>
   >;
 }): React.ReactElement {
@@ -64,61 +68,53 @@ function List({
     setEndIndexList(endIndex + 1);
     setLimitList(limitedListToFiveIndexData.reverse());
   }
-  function handleFilterOutOFProjectsWithProjectId(id: string) {
-    setConstServicePaymentList((prevsList) => {
-      const list = prevsList.filter((e) => {
-        if (e._id != id) return e;
-      });
-      return list;
-    });
-    setServicePaymentList((prevsList) => {
-      const list = prevsList.filter((e) => {
-        if (e._id != id) return e;
-      });
-      return list;
-    });
-    setLimitList((prevsList) => {
-      const list = prevsList.filter((e) => {
-        if (e._id != id) return e;
-      });
-      return list;
-    });
-  }
-  function handleUpdatedServicePaymentListWithProjectId(
-    id: string,
-    projectData: ServicePaymentList,
+
+  function handleUpdatedPaymentInvoiceStatusWithInvoiceId(
+    invoiceId: string,
+    status: "Pending" | "Confirmed" | "Failed",
   ) {
     setConstServicePaymentList((prevsList) => {
       const list = prevsList.map((e) => {
-        if (e._id != id) {
+        if (e._id != invoiceId) {
           return e;
         } else {
-          return { ...projectData };
+          return { ...e, paymentStatus: status };
         }
       });
       return [...list];
     });
     setServicePaymentList((prevsList) => {
       const list = prevsList.map((e) => {
-        if (e._id != id) {
+        if (e._id != invoiceId) {
           return e;
         } else {
-          return { ...projectData };
+          return { ...e, paymentStatus: status };
         }
       });
       return [...list];
     });
     setLimitList((prevsList) => {
       const list = prevsList.map((e) => {
-        if (e._id != id) {
+        if (e._id != invoiceId) {
           return e;
         } else {
-          return { ...projectData };
+          return { ...e, paymentStatus: status };
+        }
+      });
+      return [...list];
+    });
+    setGlobalServicePaymentList((prevsList) => {
+      const list = prevsList.map((e) => {
+        if (e._id != invoiceId) {
+          return e;
+        } else {
+          return { ...e, paymentStatus: status };
         }
       });
       return [...list];
     });
   }
+
   return (
     <article className="w-full h-full bg-white">
       <section className="w-full h-15 border border-[#ebe8e8] bg-[#F5F5F5] grid grid-cols-[15%_17%_20%_17%_12%_12%_7%] ">
@@ -171,6 +167,10 @@ function List({
                 amount={e.amount}
                 date={e.date}
                 statusType={e.paymentStatus}
+                invoiceId={e._id}
+                handleUpdatedPaymentInvoiceStatusWithInvoiceId={
+                  handleUpdatedPaymentInvoiceStatusWithInvoiceId
+                }
                 key={`table-row-key-${i}`}
               />
             );
