@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddNewPaymentInvoice from "./AddNewPaymentInvoice";
 import type { ServicePaymentList } from "../../../../../storage/AdminConfig";
 function SearchAndFilterBar({
@@ -33,11 +33,10 @@ function SearchAndFilterBar({
   function cheackIfEnterIsClickedOnSearch(e: any) {
     const key: string = e.key;
     if (key === "Enter") {
-      handleServicePaymentListApiFetch(false, filterStatus);
+      handleServicePaymentListFilter(filterStatus);
     }
   }
-  function handleServicePaymentListApiFetch(
-    _: boolean,
+  function handleServicePaymentListFilter(
     status?: "Pending" | "Confirmed" | "Failed" | "All",
   ) {
     /*
@@ -58,7 +57,6 @@ function SearchAndFilterBar({
       });
       */
     const filtedList: ServicePaymentList[] = [];
-    console.log(searchWordsList);
     for (let i = 0; i < constServicePaymentList.length; i++) {
       if (searchWordsList.trim().length > 0) {
         if (
@@ -81,6 +79,10 @@ function SearchAndFilterBar({
             .toLocaleLowerCase()
             .includes(searchWordsList.trim().toLocaleLowerCase()) ||
           constServicePaymentList[i].clientName
+            .trim()
+            .toLocaleLowerCase()
+            .includes(searchWordsList.trim().toLocaleLowerCase()) ||
+          constServicePaymentList[i].serviceType
             .trim()
             .toLocaleLowerCase()
             .includes(searchWordsList.trim().toLocaleLowerCase()) ||
@@ -128,21 +130,55 @@ function SearchAndFilterBar({
               className="flex pointer w-37.5 gap-2 pl-2 pr-2 pt-1.5 pb-1.5 text-[#757575] justify-center items-center border border-gray-500 rounded-[30px]"
               onClick={() => setRenderFilterBar(!renderFilterBar)}
             >
-              <h5 className="font-inter font-normal text-[16px]">All Status</h5>
+              <h5 className="font-inter font-normal text-[16px]">
+                {filterStatus === "All" ? "All Status" : filterStatus}
+              </h5>
               <i className="fa fa-angle-down text-[18px] "></i>
             </button>
             {renderFilterBar && (
               <article className="absolute w-[150px] flex flex-col gap-[8px] z-50 h-fit pl-6.25 pr-6.25 pt-3.25 pb-3.25 rounded-[10px] bg-[#FFFFFF] mt-[0.5px] ">
-                <button className="pointer w-full h-[40px] border border-[#D9D9D9] text-[#757575] flex justify-center items-center rounded-[30px]">
+                <button
+                  className="pointer w-full h-[40px] border border-[#D9D9D9] text-[#757575] flex justify-center items-center rounded-[30px]"
+                  onClick={() => {
+                    if (filterStatus === "All") return;
+                    setFilterStatus("All");
+                    setRenderFilterBar(false);
+                    handleServicePaymentListFilter("All");
+                  }}
+                >
                   <h5>All</h5>
                 </button>
-                <button className="pointer w-full h-[40px] border border-[#D9D9D9] text-[#757575] flex justify-center items-center rounded-[30px]">
+                <button
+                  className="pointer w-full h-[40px] border border-[#D9D9D9] text-[#757575] flex justify-center items-center rounded-[30px]"
+                  onClick={() => {
+                    if (filterStatus === "Confirmed") return;
+                    setFilterStatus("Confirmed");
+                    setRenderFilterBar(false);
+                    handleServicePaymentListFilter("Confirmed");
+                  }}
+                >
                   <h5>Confirmed</h5>
                 </button>
-                <button className="pointer w-full h-[40px] border border-[#D9D9D9] text-[#757575] flex justify-center items-center rounded-[30px]">
+                <button
+                  className="pointer w-full h-[40px] border border-[#D9D9D9] text-[#757575] flex justify-center items-center rounded-[30px]"
+                  onClick={() => {
+                    if (filterStatus === "Pending") return;
+                    setFilterStatus("Pending");
+                    setRenderFilterBar(false);
+                    handleServicePaymentListFilter("Pending");
+                  }}
+                >
                   <h5>Pending</h5>
                 </button>
-                <button className="pointer w-full h-[40px] border border-[#D9D9D9] text-[#757575] flex justify-center items-center rounded-[30px]">
+                <button
+                  className="pointer w-full h-[40px] border border-[#D9D9D9] text-[#757575] flex justify-center items-center rounded-[30px]"
+                  onClick={() => {
+                    if (filterStatus === "Failed") return;
+                    setFilterStatus("Failed");
+                    setRenderFilterBar(false);
+                    handleServicePaymentListFilter("Failed");
+                  }}
+                >
                   <h5>Failed</h5>
                 </button>
               </article>

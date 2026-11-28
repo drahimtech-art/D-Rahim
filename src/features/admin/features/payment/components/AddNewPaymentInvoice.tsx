@@ -36,6 +36,14 @@ function AddNewPaymentInvoice({
   //
   function handlePostUploadNewPayment() {
     if (isRequstSent) return;
+    const formatedAmount = Number(
+      amount
+        .split("")
+        .filter((e) => {
+          if (e !== ",") return e;
+        })
+        .join(""),
+    );
     setIsRequstSent(true);
     if (
       clientName.length < 2 ||
@@ -51,7 +59,7 @@ function AddNewPaymentInvoice({
         alert("Can't create invoice please enter a valide email"),
         setIsRequstSent(false)
       );
-    if (!Number(amount))
+    if (!Number(formatedAmount))
       return (
         alert(
           'Can\'t create invoice amount must be a number eg 1000 with no "," in between',
@@ -62,7 +70,7 @@ function AddNewPaymentInvoice({
       clientName,
       clientEmail,
       serviceType,
-      amount: Number(amount),
+      amount: Number(formatedAmount),
     })
       .then((res) => {
         console.log(res);
@@ -155,9 +163,21 @@ function AddNewPaymentInvoice({
                   <input
                     className="w-full h-[60px] text-[#3C3C43] font-inter text-[16px] font-medium  p-2 pl-0"
                     value={amount}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                      setAmount(e.target.value)
-                    }
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                      if (e.target.value.length > amount.length) {
+                        const formatedAmount = Number(
+                          e.target.value
+                            .split("")
+                            .filter((v) => {
+                              if (v !== ",") return v;
+                            })
+                            .join(""),
+                        ).toLocaleString();
+                        setAmount(formatedAmount);
+                      } else {
+                        setAmount(e.target.value);
+                      }
+                    }}
                   ></input>
                 </div>
               </section>
