@@ -10,7 +10,10 @@ lerna-debug.log*
 dist
 node_modules
 .env
-
+pnpm-lock.json
+pnpm-lock.yaml
+tags
+.tags
 
 *.local
 

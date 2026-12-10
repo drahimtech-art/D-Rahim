@@ -2,7 +2,7 @@ import arrowDownIcon from "/images/icons/iconamoon_arrow-down-2-duotone.png";
 import {useState} from "react"
 function RejectBookingPopUp({closePopUp}:{closePopUp: (state:boolean)=> void}):React.ReactElement{
 const [renderRejectionType, setRenderRejectionType]= useState<boolean>(false);
-const [rejectionTypeList, setRejectionTypeList]= useState<string | undefined []>([undefined ])   
+const [rejectionTypeText, setRejectionTypeText]=useState<string | undefined>(undefined);
 const [rejectionIndex, setRejectionIndex]= useState<number>(0);
 return (
   <div className="w-full h-screen fixed bodyMaxSizing bg-[#41404028] top-0 left-0 right-0 z-10" onClick={(e)=>{ e.stopPropagation(); closePopUp(false)}}>
@@ -14,7 +14,7 @@ return (
             onClick={()=>setRenderRejectionType(!renderRejectionType)}
        >
         <h5 className="text-[#3C3C43] font-inter text-[16px] font-medium">
-          { rejectionTypeList[rejectionIndex] ? rejectionTypeList[rejectionIndex] : "Select your reason"}
+          { rejectionTypeText ? rejectionTypeText : "Select your reason"}
         </h5>
         <span className="w-fit  ml-auto">
          {!renderRejectionType ? (
@@ -28,36 +28,72 @@ return (
        </button>
        {renderRejectionType && (
          <article className="w-full flex flex-col absolute z-10 border border-[#56D566] bg-[#FFFFFF]  rounded-[12px] mt-[41px]">
-           <section className="w-full h-[50px] p-3.25 transition-all hover:bg-[#11AC76] pointer rounded-t-[12px]"
+           <section className="w-full h-[50px] p-3.25 transition-all line-clamp-1 hover:bg-[#11AC76] pointer rounded-t-[12px]"
               onClick={() => {
-                 //setProjectType("Moblie Design");
+                 setRejectionTypeText("Scheduling conflict");
                  setRenderRejectionType(false);
+                 setRejectionIndex(0);
               }}
            >
              <h5 className="font-inter font-medium text-[16px]">
-                Moblie Design
+                Scheduling conflict
              </h5>
            </section>
            <section className="w-full h-[50px] p-3.25 transition-all hover:bg-[#11AC76] pointer"
               onClick={() => {
-                 //setProjectType("Website Design");
+                 setRejectionTypeText("Unavailable team member");
                  setRenderRejectionType(false);
+                 setRejectionIndex(1);
               }}
            >
-             <h5 className="font-inter font-medium text-[16px]">
-                Website Design
+             <h5 className="font-inter font-medium line-clamp-1 text-[16px]">
+                Unavailable team member
              </h5>
            </section>
-           <section className="w-full h-[50px] p-3.25 transition-all hover:bg-[#11AC76]  rounded-b-[12px] pointer"
+           <section className="w-full h-[50px] p-3.25 transition-all hover:bg-[#11AC76] pointer"
               onClick={() => {
-                 //setProjectType("Branding");
+                 setRejectionTypeText("Technical difficulties");
                  setRenderRejectionType(false);
+                 setRejectionIndex(2);
               }}
            >
-             <h5 className="font-inter font-medium text-[16px]">
-                Branding
+             <h5 className="font-inter font-medium line-clamp-1 text-[16px]">
+                Technical difficulties
              </h5>
            </section>
+           <section className="w-full h-[50px] p-3.25 transition-all hover:bg-[#11AC76] pointer"
+              onClick={() => {
+                 setRejectionTypeText("Fully booked");
+                 setRenderRejectionType(false);
+                 setRejectionIndex(3);
+              }}
+           >
+            <h5 className="font-inter font-medium line-clamp-1 text-[16px]">
+               Fully booked
+            </h5>
+          </section>
+          <section className="w-full h-[50px] p-3.25 transition-all hover:bg-[#11AC76] pointer"
+             onClick={() => {
+                setRejectionTypeText("Public holiday");
+                setRenderRejectionType(false);
+                setRejectionIndex(4);
+             }}
+          >
+           <h5 className="font-inter font-medium line-clamp-1 text-[16px]">
+              Public holiday
+           </h5>
+         </section>
+         <section className="w-full h-[50px] p-3.25 transition-all hover:bg-[#11AC76] rounded-b-[12px] pointer"
+             onClick={() => {
+                setRejectionTypeText("Other");
+                setRenderRejectionType(false);
+                setRejectionIndex(5);
+             }}
+         >
+           <h5 className="font-inter font-medium line-clamp-1 text-[16px]">
+              Other
+           </h5>
+         </section>
          </article>
         )}
      </section>
