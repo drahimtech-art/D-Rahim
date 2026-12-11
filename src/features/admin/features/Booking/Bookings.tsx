@@ -38,7 +38,7 @@ function Bookings() {
         setBookingList={setBookingList}
         searchSection="bookings"
       />
-      <List bookingList={bookingList} />
+      <List bookingList={bookingList} setGlobalBookingList={setBookingsDataList} setConstBookingList={setConstBookingList} setBookingList={setBookingList} />
     </article>
   );
 }

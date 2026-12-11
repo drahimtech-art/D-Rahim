@@ -59,7 +59,7 @@ export function postRequstRejectClientBooking({bookingId, reasonForRejectionInde
           "X-Frontend-Key": `${key}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({reasonForRejectionIndex});
+        body: JSON.stringify({reasonForRejectionIndex})
       },
     );
     requst

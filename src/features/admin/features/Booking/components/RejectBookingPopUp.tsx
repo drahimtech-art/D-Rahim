@@ -1,9 +1,9 @@
 import arrowDownIcon from "/images/icons/iconamoon_arrow-down-2-duotone.png";
 import {useState} from "react"
-function RejectBookingPopUp({closePopUp}:{closePopUp: (state:boolean)=> void}):React.ReactElement{
+function RejectBookingPopUp({closePopUp, postBookingRejectionRequst}:{closePopUp: (state:boolean)=> void, postBookingRejectionRequst: (reasonForRejectionIndex: number)=> void}):React.ReactElement{
 const [renderRejectionType, setRenderRejectionType]= useState<boolean>(false);
 const [rejectionTypeText, setRejectionTypeText]=useState<string | undefined>(undefined);
-const [rejectionIndex, setRejectionIndex]= useState<number>(0);
+const [rejectionIndex, setRejectionIndex]= useState<number>(-1);
 return (
   <div className="w-full h-screen fixed bodyMaxSizing bg-[#41404028] top-0 left-0 right-0 z-10" onClick={(e)=>{ e.stopPropagation(); closePopUp(false)}}>
   <div className="w-full h-full  flex justify-center  pt-[40px]  "> 
@@ -98,7 +98,13 @@ return (
         )}
      </section>
       <div className="flex w-full justify-end mt-[25px]">
-        <button className="pointer flex w-37.5 gap-2 pl-2 bg-button-bgGreen border-button-bgGreen  pr-2 pt-1.5 pb-1.5 text-[#FFFFFF] justify-center items-center border  rounded-[30px]"        >
+        <button className="pointer flex w-37.5 gap-2 pl-2 bg-button-bgGreen border-button-bgGreen  pr-2 pt-1.5 pb-1.5 text-[#FFFFFF] justify-center items-center border  rounded-[30px]"       
+         onClick={()=>{ 
+            if(rejectionIndex < 0) return alert("failed can't send without a rejection reason");
+            postBookingRejectionRequst(rejectionIndex);
+            closePopUp(false);
+         }} 
+         >
           <h5 className="font-inter font-normal text-[16px]">Process</h5>
         </button>           
       </div>

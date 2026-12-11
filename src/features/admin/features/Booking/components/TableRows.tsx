@@ -2,10 +2,24 @@ import {useState} from "react";
 import menuIcon from "/images/icons/DotsThreeOutlineVertical.png";
 import type { BookingData } from "../../../../../storage/AdminConfig";
 import RejectBookingPopUp from "./RejectBookingPopUp";
-function TableRows({ data }: { data: BookingData }): React.ReactElement {
+import { postRequstRejectClientBooking } from "../api/Api"
+function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: BookingData, handleUpdatedBookingInfoWithBookingId: (id: string, bookingData: BookingData)=> void }): React.ReactElement {
   const [renderActionBarMenu, setRenderActionBarMenu]= useState<boolean>(false);
   const [renderRejectionType, setRenderRejectionType]= useState<boolean>(false); 
-//const [isRequstSent, setIsRequstSent]= useState<boolean>(false);
+  const [isRequstSent, setIsRequstSent]= useState<boolean>(false);
+  //
+  function postBookingRejectionRequst(reasonForRejectionIndex: number): void{
+  if(isRequstSent) return alert("can't process you have an ungoing requst");
+  if(reasonForRejectionIndex < 0) return alert("failed can't send without a rejection reason");  
+  setIsRequstSent(true);  
+    postRequstRejectClientBooking({bookingId: data._id, reasonForRejectionIndex})
+    .then((res)=>{
+      setIsRequstSent(false);
+      alert(res.message);
+      handleUpdatedBookingInfoWithBookingId(data._id, {...data, status: "Cancelled"});
+      console.log(res);
+    }).catch((err)=>{ setIsRequstSent(false); console.log(err)});
+  };
   return(
     <>
       <article className="w-full w-100 min-h-[80px] max-h-[80px] grid grid-cols-[20%_25%_20%_12%_13%_10%]">
@@ -77,7 +91,11 @@ function TableRows({ data }: { data: BookingData }): React.ReactElement {
                 </h5>
                </button>
                <button className="w-[80px] h-[34px] pl-[8px] pr-[8px] pt-[6px] pb-[6px] rounded-[30px] border-2 border-[#F31260] hover:border-[#f35e92e1] transition-all hover:bg-[#f35e92e1] bg-[#F31260] flex justify-center items-center pointer "
-       onClick={()=>{setRenderRejectionType(!renderRejectionType); setRenderActionBarMenu(false);}}        
+       onClick={()=>{
+          if(data.status != "Pending") return alert("Can't run process as booking is already validated"), setRenderActionBarMenu(false);
+          setRenderRejectionType(!renderRejectionType); 
+          setRenderActionBarMenu(false);
+       }}        
     >
     <h5 className="font-inter font-normal text-[14px] text-[#FFFFFF]">Reject</h5>
                </button> 
@@ -85,7 +103,7 @@ function TableRows({ data }: { data: BookingData }): React.ReactElement {
       }
       </div> 
     </article>
-    {renderRejectionType && <RejectBookingPopUp  closePopUp={setRenderRejectionType}/>}
+    {renderRejectionType && <RejectBookingPopUp  closePopUp={setRenderRejectionType} postBookingRejectionRequst={postBookingRejectionRequst} />}
     </>
   );
 }

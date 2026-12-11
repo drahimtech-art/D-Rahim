@@ -1,41 +1,29 @@
-import TableRows from "./TableRows";
-import { useState, useEffect } from "react";
+import TableRows from "./TableRows"; import { useState, useEffect } from "react";
 import type { BookingData } from "../../../../../storage/AdminConfig";
-function List({
-  bookingList,
-}: {
-  bookingList: BookingData[];
-}): React.ReactElement {
+function List({ bookingList, setGlobalBookingList, setConstBookingList, setBookingList }: { bookingList: BookingData[]; setGlobalBookingList: React.Dispatch<React.SetStateAction<BookingData[]>>, setConstBookingList: React.Dispatch<React.SetStateAction<BookingData[]>>, setBookingList: React.Dispatch<React.SetStateAction<BookingData[]>> }): React.ReactElement {
   const [limitList, setLimitList] = useState<BookingData[]>([]);
   const [startIndexList, setStartIndexList] = useState<number>(0);
   const [endIndexList, setEndIndexList] = useState<number>(0);
   //
-  useEffect(() => {
-    const limitedListToFiveIndexData = [];
-    let startingIndex = 0;
-    if (bookingList.length > 0) {
-      for (let i = 0; i < bookingList.length; i++) {
-        if (startingIndex === 5) break;
-        startingIndex += 1;
-        limitedListToFiveIndexData.push(bookingList[i]);
-      }
-      setStartIndexList(1);
-      setEndIndexList(limitedListToFiveIndexData.length);
-    } else {
-      setStartIndexList(0);
-      setEndIndexList(0);
-    }
-    (() => {
-      setLimitList(limitedListToFiveIndexData);
-    })();
-  }, [bookingList.length]);
-  //
-  function handleMoveToNextListIndex() {
-    if (endIndexList >= bookingList.length) return;
-    let newEndIndex = endIndexList;
-    const limitedListToFiveIndexData = [];
-    for (let i = endIndexList; i < bookingList.length; i++) {
-      if (i === endIndexList + 5) break;
+useEffect(() => { 
+  const limitedListToFiveIndexData = [];
+  let startingIndex = 0;
+  if (bookingList.length > 0) {
+    for (let i = 0; i < bookingList.length; i++)
+    { if (startingIndex === 5) break;
+      startingIndex += 1;
+      limitedListToFiveIndexData.push(bookingList[i]);
+    } setStartIndexList(1);
+    setEndIndexList(limitedListToFiveIndexData.length);
+  } else { setStartIndexList(0); setEndIndexList(0); }
+  (() => { setLimitList(limitedListToFiveIndexData); })();
+}, [bookingList.length]);
+//
+function handleMoveToNextListIndex() {
+  if (endIndexList >= bookingList.length) return;
+  let newEndIndex = endIndexList;
+  const limitedListToFiveIndexData = [];
+  for (let i = endIndexList; i < bookingList.length; i++) { if (i === endIndexList + 5) break;
       newEndIndex += 1;
       limitedListToFiveIndexData.push(bookingList[i]);
     }
@@ -55,6 +43,52 @@ function List({
     setStartIndexList(startIndex ? startIndex : 1);
     setEndIndexList(endIndex + 1);
     setLimitList(limitedListToFiveIndexData.reverse());
+  }
+ 
+  function handleUpdatedBookingInfoWithBookingId(
+    id: string,
+    bookingData: BookingData,
+  ) {
+    setGlobalBookingList((prevsList) => {
+      const list = prevsList.map((e) => {
+        if (e._id != id) {
+          return e;
+        } else {
+          return { ...bookingData };
+        }
+      });
+      return [...list];
+    });
+    setConstBookingList((prevsList) => {
+      const list = prevsList.map((e) => {
+        if (e._id != id) {
+          return e;
+        } else {
+          return { ...bookingData };
+        }
+      });
+      return [...list];
+    });
+    setBookingList((prevsList) => {
+      const list = prevsList.map((e) => {
+        if (e._id != id) {
+          return e;
+        } else {
+          return { ...bookingData };
+        }
+      });
+      return [...list];
+    });
+    setLimitList((prevsList) => {
+      const list = prevsList.map((e) => {
+        if (e._id != id) {
+          return e;
+        } else {
+          return { ...bookingData };
+        }
+      });
+      return [...list];
+    });
   }
   return (
     <article className="w-full h-full bg-white">
@@ -93,7 +127,7 @@ function List({
       <section className="w-full h-[400px] max-h-[400px]">
         <div className="w-full h-full  flex flex-col">
           {limitList.map((e, i) => {
-            return <TableRows data={e} key={`booking-table-row-key-${i}`} />;
+            return <TableRows data={e} handleUpdatedBookingInfoWithBookingId={handleUpdatedBookingInfoWithBookingId} key={`booking-table-row-key-${i}`} />;
           })}
         </div>
       </section>
