@@ -2,11 +2,12 @@ import {useState} from "react";
 import menuIcon from "/images/icons/DotsThreeOutlineVertical.png";
 import type { BookingData } from "../../../../../storage/AdminConfig";
 import RejectBookingPopUp from "./RejectBookingPopUp";
-import { postRequstRejectClientBooking } from "../api/Api"
+import { postRequstRejectClientBooking, postRequstRescheduleClientBooking } from "../api/Api"
 function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: BookingData, handleUpdatedBookingInfoWithBookingId: (id: string, bookingData: BookingData)=> void }): React.ReactElement {
   const [renderActionBarMenu, setRenderActionBarMenu]= useState<boolean>(false);
   const [renderRejectionType, setRenderRejectionType]= useState<boolean>(false); 
   const [isRequstSent, setIsRequstSent]= useState<boolean>(false);
+  const [isRescheduleEmail, setIsRescheduleEmail]= useState<boolean>(false);
   //
   function postBookingRejectionRequst(reasonForRejectionIndex: number): void{
   if(isRequstSent) return alert("can't process you have an ungoing requst");
@@ -20,6 +21,19 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
       console.log(res);
     }).catch((err)=>{ setIsRequstSent(false); console.log(err)});
   };
+  //
+  function postBookingRescheduleRequst(reasonForRejectionIndex: number): void{
+    if(isRequstSent) return alert("can't process you have an ungoing requst");
+    if(reasonForRejectionIndex < 0) return alert("failed can't send without a rejection reason");
+    setIsRequstSent(true);
+      postRequstRescheduleClientBooking({bookingId: data._id, reasonForRejectionIndex})
+      .then((res)=>{
+        setIsRequstSent(false);
+        alert(res.message);
+        handleUpdatedBookingInfoWithBookingId(data._id, {...data, status: "Cancelled"});
+        console.log(res);
+      }).catch((err)=>{ setIsRequstSent(false); console.log(err)});
+   };
   return(
     <>
       <article className="w-full w-100 min-h-[80px] max-h-[80px] grid grid-cols-[20%_25%_20%_12%_13%_10%]">
@@ -84,26 +98,36 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
         <img className="w-[24px] h-[24px] pointer" onClick={()=> setRenderActionBarMenu(!renderActionBarMenu)} src={menuIcon}></img>
       </section>
       {renderActionBarMenu && 
-            <div className=" absolute z-10 w-[100px] h-fit bg-[#757575] mt-40 flex flex-col gap-[8px] items-center pl-6.25 pr-6.25 pt-3.25 pb-3.25 rounded-[10px] right-0">
-               <button className="w-[80px] h-[34px] pl-[8px] pr-[8px] pt-[6px] pb-[6px] rounded-[30px] border-2 border-[#D9D9D9] transition-all hover:bg-[#8FC0B2]  flex justify-center items-center pointer "> 
+            <div className=" absolute z-10 w-[120px] h-fit bg-[#757575] mt-40 flex flex-col gap-[8px] items-center pl-6.25 pr-6.25 pt-3.25 pb-3.25 rounded-[10px] right-0">
+               <button className="w-[100px] h-[34px] pl-[8px] pr-[8px] pt-[6px] pb-[6px] rounded-[30px] border-2 border-[#D9D9D9] transition-all hover:bg-[#8FC0B2]  flex justify-center items-center pointer "> 
                 <h5 className="font-inter font-normal text-[14px] text-[#FFFFFF]">
                 Confirm
                 </h5>
                </button>
-               <button className="w-[80px] h-[34px] pl-[8px] pr-[8px] pt-[6px] pb-[6px] rounded-[30px] border-2 border-[#F31260] hover:border-[#f35e92e1] transition-all hover:bg-[#f35e92e1] bg-[#F31260] flex justify-center items-center pointer "
+               <button className="w-[100px] h-[34px] pl-[8px] pr-[8px] pt-[6px] pb-[6px] rounded-[30px] border-2 border-[#D9D9D9] border-[#D9D9D8] transition-all  flex justify-center items-center pointer "
        onClick={()=>{
           if(data.status != "Pending") return alert("Can't run process as booking is already validated"), setRenderActionBarMenu(false);
+          setIsRescheduleEmail(true); 
           setRenderRejectionType(!renderRejectionType); 
           setRenderActionBarMenu(false);
        }}        
     >
-    <h5 className="font-inter font-normal text-[14px] text-[#FFFFFF]">Reject</h5>
+    <h5 className="font-inter font-normal text-[14px] text-[#FFFFFF]">Reschedule</h5>
                </button> 
-            </div>
+               <button className="w-[100px] h-[34px] pl-[8px] pr-[8px] pt-[6px] pb-[6px] rounded-[30px] border-2 border-[#F31    260] hover:border-[#f35e92e1] transition-all hover:bg-[#f35e92e1] bg-[#F31260] flex justify-center items-center pointer "        onClick={()=>{
+            if(data.status != "Pending") return alert("Can't run process as booking is already validated"), setRenderActionBarMenu(false);
+            setIsRescheduleEmail(false);
+            setRenderRejectionType(!renderRejectionType);
+            setRenderActionBarMenu(false);
+         }}
+    >
+    <h5 className="font-inter font-normal text-[14px] text-[#FFFFFF]">Reject</h5>
+        </button>      
+        </div>
       }
       </div> 
     </article>
-    {renderRejectionType && <RejectBookingPopUp  closePopUp={setRenderRejectionType} postBookingRejectionRequst={postBookingRejectionRequst} />}
+    {renderRejectionType && <RejectBookingPopUp  closePopUp={setRenderRejectionType} postBookingRejectionRequst={postBookingRejectionRequst} postBookingRescheduleRequst={postBookingRescheduleRequst} isRescheduleEmail={isRescheduleEmail} />}
     </>
   );
 }
