@@ -104,7 +104,7 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
                 Confirm
                 </h5>
                </button>
-               <button className="w-[100px] h-[34px] pl-[8px] pr-[8px] pt-[6px] pb-[6px] rounded-[30px] border-2 border-[#D9D9D9] border-[#D9D9D8] transition-all  flex justify-center items-center pointer "
+              <button className="w-[100px] h-[34px] pl-[8px] pr-[8px] pt-[6px] pb-[6px] rounded-[30px] border-2 border-[#D9D9D9] hover:bg-gray-400 transition-all  flex justify-center items-center pointer "
        onClick={()=>{
           if(data.status != "Pending") return alert("Can't run process as booking is already validated"), setRenderActionBarMenu(false);
           setIsRescheduleEmail(true); 
@@ -127,7 +127,11 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
       }
       </div> 
     </article>
-    {renderRejectionType && <RejectBookingPopUp  closePopUp={setRenderRejectionType} postBookingRejectionRequst={postBookingRejectionRequst} postBookingRescheduleRequst={postBookingRescheduleRequst} isRescheduleEmail={isRescheduleEmail} />}
+     {renderActionBarMenu && <div className="w-full h-screen fixed bodyMaxSizing bg-[#41404028] top-0 left-0 right-0"
+     onClick={()=> setRenderActionBarMenu(!renderActionBarMenu)}
+      ></div>
+      }
+       {renderRejectionType && <RejectBookingPopUp  closePopUp={setRenderRejectionType} postBookingRejectionRequst={postBookingRejectionRequst} postBookingRescheduleRequst={postBookingRescheduleRequst} isRescheduleEmail={isRescheduleEmail} />}
     </>
   );
 }
