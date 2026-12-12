@@ -2,7 +2,7 @@ import {useState} from "react";
 import menuIcon from "/images/icons/DotsThreeOutlineVertical.png";
 import type { BookingData } from "../../../../../storage/AdminConfig";
 import RejectBookingPopUp from "./RejectBookingPopUp";
-import { postRequstRejectClientBooking, postRequstRescheduleClientBooking } from "../api/Api"
+import { postRequstRejectClientBooking, postRequstRescheduleClientBooking, postRequstConfirmClientBooking } from "../api/Api"
 function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: BookingData, handleUpdatedBookingInfoWithBookingId: (id: string, bookingData: BookingData)=> void }): React.ReactElement {
   const [renderActionBarMenu, setRenderActionBarMenu]= useState<boolean>(false);
   const [renderRejectionType, setRenderRejectionType]= useState<boolean>(false); 
@@ -34,7 +34,20 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
         console.log(res);
       }).catch((err)=>{ setIsRequstSent(false); console.log(err)});
    };
-  return(
+   //
+   function postBookingConfirmationRequst(){
+    if(isRequstSent) return alert("can't process you have an ungoing requst");
+      setIsRequstSent(true);
+      postRequstConfirmClientBooking({bookingId: data._id})
+      .then((res)=>{
+        setIsRequstSent(false);
+        alert(res.message);
+        setRenderActionBarMenu(false);
+        handleUpdatedBookingInfoWithBookingId(data._id, {...data, status: "Confirmed"});
+        console.log(res);
+      }).catch((err)=>{ setIsRequstSent(false); console.log(err)});
+   }
+   return(
     <>
       <article className="w-full w-100 min-h-[80px] max-h-[80px] grid grid-cols-[20%_25%_20%_12%_13%_10%]">
       {/**name/email */}
@@ -53,7 +66,7 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
         </h5>
       </section>
       {/**date */}
-      <section className="pl-2.5 pr-2.5 border border-l-0 border-t-0 border-[#ebe8e8]  flex justify-start items-center">
+        <section className="pl-2.5 pr-2.5 border border-l-0 border-t-0 border-[#ebe8e8]  flex justify-start items-center">
         <h5 className="font-inter text-[16px] font-normal text-[#1C1C1E]">
           {new Date(data.date).toDateString()}
         </h5>
@@ -99,8 +112,17 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
       </section>
       {renderActionBarMenu && 
             <div className=" absolute z-10 w-[120px] h-fit bg-[#757575] mt-40 flex flex-col gap-[8px] items-center pl-6.25 pr-6.25 pt-3.25 pb-3.25 rounded-[10px] right-0">
-               <button className="w-[100px] h-[34px] pl-[8px] pr-[8px] pt-[6px] pb-[6px] rounded-[30px] border-2 border-[#D9D9D9] transition-all hover:bg-[#8FC0B2]  flex justify-center items-center pointer "> 
-                <h5 className="font-inter font-normal text-[14px] text-[#FFFFFF]">
+               <button className="w-[100px] h-[34px] pl-[8px] pr-[8px] pt-[6px] pb-[6px] rounded-[30px] border-2 border-[#D9D9D9] transition-all hover:bg-[#8FC0B2]  flex justify-center items-center pointer"
+                 onClick={()=>{
+                   if(data.status != "Pending") return alert("Can't run process as booking is already validated"), setRenderActionBarMenu(false);
+                   postBookingConfirmationRequst();
+                 }}
+                 style={{
+                   cursor: isRequstSent ? "not-allowed" : "pointer"
+                 }}
+               > 
+                <h5 className="font-inter font-normal text-[14px] text-[#FFFFFF] "
+                >
                 Confirm
                 </h5>
                </button>
@@ -110,7 +132,10 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
           setIsRescheduleEmail(true); 
           setRenderRejectionType(!renderRejectionType); 
           setRenderActionBarMenu(false);
-       }}        
+       }}
+       style={{
+          cursor: isRequstSent ? "not-allowed" : "pointer"
+       }}
     >
     <h5 className="font-inter font-normal text-[14px] text-[#FFFFFF]">Reschedule</h5>
                </button> 
@@ -120,7 +145,10 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
             setRenderRejectionType(!renderRejectionType);
             setRenderActionBarMenu(false);
          }}
-    >
+         style={{
+            cursor: isRequstSent ? "not-allowed" : "pointer"
+         }}
+     >
     <h5 className="font-inter font-normal text-[14px] text-[#FFFFFF]">Reject</h5>
         </button>      
         </div>
