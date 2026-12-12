@@ -8,6 +8,7 @@ import TopBarNotificationCard from "./TopBarNotificationCard";
 import type { NotificationData } from "../../../storage/SocketApi";
 import { SocketApi } from "../../../storage/SocketApi";
 import { postValidateNotificationsIsViewed } from "./api/Api";
+import { getBookingsData } from "../features/Booking/api/Api";
 type Heading = {
   heading: string;
   subHeading: string;
@@ -19,7 +20,7 @@ function TopBar(props: Heading) {
   const socketApi = SocketApi();
   const { socket } = socketApi;
   const adminConfigApi = AdminConfigApi();
-  const { filterDateList, setFilterDateList, filterDateRangeText } =
+  const { filterDateList, setFilterDateList, filterDateRangeText, setBookingsDataList } =
     adminConfigApi;
   const [searchParems] = useSearchParams();
   const [renderFilterCalender, setRenderFilterCalender] =
@@ -68,7 +69,7 @@ function TopBar(props: Heading) {
     setIsNewNotification(false);
   }
   useEffect(() => {
-    if (!socket || page !== "overview") return;
+    if (!socket || (page !== "overview" && page !== "bookings")) return;
     socket.emit("admin-get-all-notifications");
     function handleAllNotificationsRes(data: {
       ok: boolean;
@@ -78,6 +79,14 @@ function TopBar(props: Heading) {
     }) {
       setIsNewNotification(data.isNewNotification);
       setNotificationDataList(data.notificationsList);
+      if(data.isNewNotification){
+        getBookingsData()
+          .then((res)=>{
+            //alert("new bookings gotten");
+            if(res.bookingsList.length === 0)return;
+            setBookingsDataList(res.bookingsList);
+          }).catch((err)=> console.warn(err))
+      }
     }
     socket.on(
       "admin-response-to-get-all-notifications",
@@ -89,7 +98,7 @@ function TopBar(props: Heading) {
       },
       60 * 1 * 1000,
     ); // 1min
-    if (page !== "overview")
+    if (page !== "overview" && page !== "bookings")
       return () => {
         clearInterval(getAllNotificationsAfter1Min);
         socket.off(

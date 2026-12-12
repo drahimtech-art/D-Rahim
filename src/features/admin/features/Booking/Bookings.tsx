@@ -14,18 +14,9 @@ function Bookings() {
     useState<BookingData[]>(bookingsDataList);
   //
   useEffect(() => {
-    if (bookingsDataList.length !== 0) return;
-    getBookingsData()
-      .then((res) => {
-        console.log(res);
-        setConstBookingList(res.bookingsList);
-        setBookingList(res.bookingsList);
-        setBookingsDataList(res.bookingsList);
-      })
-      .catch((err) => {
-        console.warn(err);
-      });
-  }, []);
+    setConstBookingList(bookingsDataList);
+    setBookingList(bookingsDataList);
+  }, [bookingsDataList]);
   return (
     <article className="w-full h-full  ">
       {/**Top bar*/}
