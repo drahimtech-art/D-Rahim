@@ -20,7 +20,7 @@ function TopBar(props: Heading) {
   const socketApi = SocketApi();
   const { socket } = socketApi;
   const adminConfigApi = AdminConfigApi();
-  const { filterDateList, setFilterDateList, filterDateRangeText, setBookingsDataList } =
+  const { filterDateList, setFilterDateList, filterDateRangeText, setBookingsDataList, bookingsDataList } =
     adminConfigApi;
   const [searchParems] = useSearchParams();
   const [renderFilterCalender, setRenderFilterCalender] =
@@ -79,7 +79,7 @@ function TopBar(props: Heading) {
     }) {
       setIsNewNotification(data.isNewNotification);
       setNotificationDataList(data.notificationsList);
-      if(data.isNewNotification){
+      if(data.isNewNotification || bookingsDataList.length === 0){
         getBookingsData()
           .then((res)=>{
             //alert("new bookings gotten");
@@ -113,7 +113,7 @@ function TopBar(props: Heading) {
         handleAllNotificationsRes,
       );
     };
-  }, [page]);
+  }, [page, bookingsDataList]);
   function totalTimePassed(timePased: Date) {
     const [date, time] = new Date(timePased).toISOString().split("T");
     const [newDate, newTime] = new Date().toISOString().split("T");
