@@ -41,7 +41,7 @@ export function getBookingsData(): Promise<{
       });
   });
 };
-export function postRequstRejectClientBooking({bookingId, reasonForRejectionIndex}): Promise<{
+export function postRequstRejectClientBooking({bookingId, reasonForRejectionIndex}: {bookingId: string, reasonForRejectionIndex: number}): Promise<{
   ok: boolean;
   message: string;
 }> {
@@ -83,7 +83,7 @@ export function postRequstRejectClientBooking({bookingId, reasonForRejectionInde
   });
 }
 //
-export function postRequstRescheduleClientBooking({bookingId, reasonForRejectionIndex}): Promise<{
+export function postRequstRescheduleClientBooking({bookingId, reasonForRejectionIndex}: {bookingId: string, reasonForRejectionIndex: number}): Promise<{
   ok: boolean;
   message: string;
 }> {
@@ -125,7 +125,7 @@ export function postRequstRescheduleClientBooking({bookingId, reasonForRejection
     });
   }
 //
-export function postRequstConfirmClientBooking({bookingId}): Promise<{
+export function postRequstConfirmClientBooking({bookingId}: {bookingId: string}): Promise<{
   ok: boolean;
   message: string;
 }> {

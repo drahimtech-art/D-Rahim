@@ -1,6 +1,7 @@
 import arrowDownIcon from "/images/icons/iconamoon_arrow-down-2-duotone.png";
 import {useState} from "react"
-function RejectBookingPopUp({closePopUp, postBookingRejectionRequst, postBookingRescheduleRequst, isRescheduleEmail}:{closePopUp: (state:boolean)=> void, postBookingRescheduleRequst: (reasonForRejectionIndex: number)=> void,  isRescheduleEmail: boolean}):React.ReactElement{
+function RejectBookingPopUp({closePopUp, postBookingRejectionRequst, postBookingRescheduleRequst, isRescheduleEmail}:{closePopUp: (state:boolean)=> void, postBookingRejectionRequst:(reasonForRejectionIndex: number)=> void,  postBookingRescheduleRequst: (reasonForRejectionIndex: number)=> void,  isRescheduleEmail: boolean}):React.ReactElement{
+
 const [renderRejectionType, setRenderRejectionType]= useState<boolean>(false);
 const [rejectionTypeText, setRejectionTypeText]=useState<string | undefined>(undefined);
 const [rejectionIndex, setRejectionIndex]= useState<number>(-1);

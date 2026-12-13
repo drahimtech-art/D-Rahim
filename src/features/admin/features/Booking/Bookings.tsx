@@ -3,7 +3,6 @@ import SearchAndFilterBar from "./components/SearchAndFilterBar";
 import List from "./components/List";
 import type { BookingData } from "../../../../storage/AdminConfig";
 import { useState, useEffect } from "react";
-import { getBookingsData } from "./api/Api";
 import { AdminConfigApi } from "../../../../storage/AdminConfig";
 function Bookings() {
   const adminConfigApi = AdminConfigApi();
