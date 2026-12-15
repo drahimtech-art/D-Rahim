@@ -7,7 +7,7 @@ import { AdminConfigApi } from "../../../storage/AdminConfig";
 import TopBarNotificationCard from "./TopBarNotificationCard";
 import type { NotificationData } from "../../../storage/SocketApi";
 import { SocketApi } from "../../../storage/SocketApi";
-import { postValidateNotificationsIsViewed } from "./api/Api";
+import { postValidateNotificationsIsViewed, postRetryAllFailedBookingValidation } from "./api/Api";
 import { getBookingsData } from "../features/Booking/api/Api";
 type Heading = {
   heading: string;
@@ -31,6 +31,7 @@ function TopBar(props: Heading) {
   const [notificationsDataList, setNotificationDataList] = useState<
     NotificationData[]
   >([]);
+  const [isBookingRetryRequstSent, setIsBookingRetryRequstSent]= useState<boolean>(false);
   const page = searchParems.get("page");
   function getIsFirstMount(): boolean {
     return isFirstMount;
@@ -167,6 +168,16 @@ function TopBar(props: Heading) {
       return timePassed > 1 ? `${timePassed} years ago` : `${timePassed} year`;
     }
   }
+  //
+  function handleFailedBookingRetry(notificationId: string, notificationActionId: string, url: string): void{
+     if(isBookingRetryRequstSent) return console.log("you have a runing booking retry requst already");
+     setIsBookingRetryRequstSent(true);
+     postRetryAllFailedBookingValidation(notificationId, notificationActionId, url)
+     .then((res)=>{
+        setIsBookingRetryRequstSent(false);
+        console.log(res.message);
+     }).catch((err)=>{ setIsBookingRetryRequstSent(false); console.warn(err);});
+  };
   return (
     <>
       <article className="w-full flex p-3.5 pl-5 pr-5 bg-[#FFFFFF] h-[100px] items-center rounded-[10px]">
@@ -224,6 +235,10 @@ function TopBar(props: Heading) {
                             content={e.content}
                             time={`${totalTimePassed(e.date)}`}
                             isAction={e.isAction}
+                            notificationId={e._id}
+                            notificationActionId={e.notificationActionId}
+                            url={e.url} 
+                            handleFailedBookingRetry={handleFailedBookingRetry}
                             key={`notification-bar-key-${i}`}
                           />
                         );
