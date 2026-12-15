@@ -14,6 +14,8 @@ type Heading = {
   subHeading: string;
   isFirstRequstSent?: boolean;
   fetchAnalyticsData?: () => void;
+  setNewBookingCount?: React.Dispatch<React.SetStateAction<number>>
+  setFailedEmailCount?: React.Dispatch<React.SetStateAction<number>>
 };
 
 function TopBar(props: Heading) {
@@ -178,6 +180,20 @@ function TopBar(props: Heading) {
         console.log(res.message);
      }).catch((err)=>{ setIsBookingRetryRequstSent(false); console.warn(err);});
   };
+  //
+  useEffect(()=>{
+     if(!props.setNewBookingCount || !props.setFailedEmailCount) return;
+     let newBCount=0;
+     let failedECount=0;
+     (()=>{
+       notificationsDataList.forEach((data)=>{
+          if(data.isAction) failedECount +=1;
+          if(data.title.includes("New Booking") && !data.isViewed) newBCount += 1;
+       });
+       props.setNewBookingCount(newBCount);
+       props.setFailedEmailCount(failedECount);
+     })()
+  }, [notificationsDataList]);
   return (
     <>
       <article className="w-full flex p-3.5 pl-5 pr-5 bg-[#FFFFFF] h-[100px] items-center rounded-[10px]">

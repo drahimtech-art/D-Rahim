@@ -22,6 +22,8 @@ function Dashboard() {
     setServicePayment,
     adminProfileData,
     setAdminProfileData,
+    servicePaymentList,
+    projectDataInfoList
   } = adminConfigApi;
   const [isFetchRequstSent, setIsFetchRequstSent] = useState<boolean>(false);
   const [isFirstRequstSent, setIsFirstRequstSent] = useState<boolean>(false);
@@ -30,6 +32,11 @@ function Dashboard() {
   >([]);
   //
   const [totalRevenueAmount, setTotalRevenueAmount] = useState<number>(0);
+  const [newBookingCount, setNewBookingCount]= useState<number>(0);
+  const [inactivePortfolioCount, setInactivePortfolioCount]= useState<number>(0);
+  const [failedEmailCount, setFailedEmailCount]= useState<number>(0);
+  const [pendingPaymentsCount, setPendingPaymentsCount]= useState<number>(0);
+  //
   useEffect(() => {
     let totalAmount: number = 0;
     for (let i = 0; i < servicePayment.length; i++) {
@@ -136,6 +143,21 @@ function Dashboard() {
       );
     };
   }, []);
+  //
+  useEffect(()=>{
+     let pendingPCount=0;
+     let inactivePCount=0;
+     (()=>{
+       servicePaymentList.forEach((data)=>{
+         if(data.paymentStatus === "Pending") pendingPCount += 1;
+       });
+       projectDataInfoList.forEach((data)=>{
+         if(data.projectStatus != "Active") inactivePCount += 1; 
+       }); 
+         setPendingPaymentsCount(pendingPCount);
+         setInactivePortfolioCount(inactivePCount);
+     })();
+  },[servicePaymentList, projectDataInfoList]); 
   return (
     <article className="w-full h-full flex flex-col gap-7 ">
       {/**top bar */}
@@ -144,6 +166,8 @@ function Dashboard() {
         subHeading={" Here’s what’s happening today."}
         isFirstRequstSent={isFirstRequstSent}
         fetchAnalyticsData={fetchAnalyticsData}
+        setNewBookingCount={setNewBookingCount}
+        setFailedEmailCount={setFailedEmailCount}
       />
       {/**Top Content */}
       <TopContent
@@ -164,7 +188,11 @@ function Dashboard() {
       </article>
       {/**end content */}
       <div className="grid grid-cols-2 w-full h-68.5 gap-6.75">
-        <Alert />
+        <Alert 
+          newBookingCount={newBookingCount}
+          inactivePortfolioCount={inactivePortfolioCount} 
+          failedEmailCount={failedEmailCount} 
+          pendingPaymentsCount={pendingPaymentsCount} />
       </div>
     </article>
   );
