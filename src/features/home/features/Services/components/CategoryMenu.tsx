@@ -90,9 +90,9 @@ function CategoryMenu() {
                 }}
               >
                 {optionOne ? (
-                  <i className=" fas fa-angle-down rotate-down ml-auto lg:text-[2rem] text-[1.2rem]"></i>
+                  <i className=" fas fa-angle-down rotate-up ml-auto lg:text-[2rem] text-[1.2rem]"></i>
                 ) : (
-                  <i className=" fa fa-angle-down rotate-up ml-auto lg:text-[2rem] text-[1.2rem]"></i>
+                  <i className=" fa fa-angle-down rotate-down ml-auto lg:text-[2rem] text-[1.2rem]"></i>
                 )}
               </span>
             </span>
@@ -147,9 +147,9 @@ function CategoryMenu() {
             <span className="ml-20  ">
               <span className=" flex ">
                 {optionTwo ? (
-                  <i className=" fas fa-angle-down rotate-down ml-auto lg:text-[2rem] text-[1.2rem]"></i>
+                  <i className=" fas fa-angle-down rotate-up ml-auto lg:text-[2rem] text-[1.2rem]"></i>
                 ) : (
-                  <i className=" fa fa-angle-down rotate-up ml-auto lg:text-[2rem] text-[1.2rem]"></i>
+                  <i className=" fa fa-angle-down rotate-down ml-auto lg:text-[2rem] text-[1.2rem]"></i>
                 )}
               </span>
             </span>
@@ -210,9 +210,9 @@ function CategoryMenu() {
                 }}
               >
                 {optionThree ? (
-                  <i className=" fas fa-angle-down rotate-down ml-auto lg:text-[2rem] text-[1.2rem]"></i>
+                  <i className=" fas fa-angle-down rotate-up ml-auto lg:text-[2rem] text-[1.2rem]"></i>
                 ) : (
-                  <i className=" fa fa-angle-down rotate-up ml-auto lg:text-[2rem] text-[1.2rem]"></i>
+                  <i className=" fa fa-angle-down rotate-down ml-auto lg:text-[2rem] text-[1.2rem]"></i>
                 )}
               </span>
             </span>
@@ -275,9 +275,9 @@ function CategoryMenu() {
                 }}
               >
                 {optionFour ? (
-                  <i className=" fas fa-angle-down rotate-down ml-auto lg:text-[2rem] text-[1.2rem]"></i>
+                  <i className=" fas fa-angle-down rotate-up ml-auto lg:text-[2rem] text-[1.2rem]"></i>
                 ) : (
-                  <i className=" fa fa-angle-down rotate-up ml-auto lg:text-[2rem] text-[1.2rem]"></i>
+                  <i className=" fa fa-angle-down rotate-down ml-auto lg:text-[2rem] text-[1.2rem]"></i>
                 )}
               </span>
             </span>
