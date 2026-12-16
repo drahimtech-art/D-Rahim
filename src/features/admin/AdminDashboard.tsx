@@ -79,7 +79,7 @@ function AdminDasboard() {
         <div className="w-[25%] min-w-73.5 relative">
           <div className=" sticky top-10">
             <nav className=" h-full w-[294px] relative">
-              <div className="absolute w-[294px] ">
+              <div className="absolute w-[294px]  ">
                 {/**sideber left*/}
                 <LeftNevBar
                   toDashboard={toDashboard}

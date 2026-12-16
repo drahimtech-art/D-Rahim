@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState, type RefObject } from "react";
 import { useSearchParams } from "react-router-dom";
+import { createPortal } from "react-dom"
 import LogoImg from "/images/logo.png";
 import homeIcon from "/images/icons/HouseSimple_icon.png";
 import lightHomeIcon from "/images/icons/HouseSimple.png";
@@ -331,12 +332,13 @@ function LeftNevBar(props: NavigationControl) {
           </button>
         </div>
       </nav>
-      {shouldLogout && (
-        <section className="w-full h-screen fixed bodyMaxSizing bg-green-600 top-0 left-0 right-0 z-100">
+      {shouldLogout && createPortal(
+        <section className="w-full h-screen fixed bodyMaxSizing bg-[#41404028]  top-0 left-0 right-0 z-50">
           <div className="flex w-full h-full justify-center items-center z-100">
             <LogoutPopUpValidator cancelLogout={cancelLogout} />
           </div>
-        </section>
+        </section>,
+        document.body
       )}
     </>
   );
