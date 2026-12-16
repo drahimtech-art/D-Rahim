@@ -1,12 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { PagesConfigDataApi } from "../../../../storage/PagesConfig";
+import PrivacyPolicy  from "./components/PrivacyPolicy";
 import LoadingAnimation from "../LoadingState/LoadingAnimation";
 function End() {
   const urlNavigator = useNavigate();
   const pagesConfigData = PagesConfigDataApi();
   const { bookACallPage } = pagesConfigData;
   const [shouldAppLoad, setShouldAppLoad] = useState<boolean>(false);
+  const [renderPrivacyPolicyPopUp, setRenderPrivacyPolicyPopUp]= useState<boolean>(false);
   const serverPath = window.location.hash;
   /**
          function contact() {
@@ -84,7 +86,7 @@ function End() {
           <h5 className="hidden min-[1000px]:block">
             © {new Date().getFullYear()} D'RAHIM TECH INNOVATION
           </h5>
-          <h5>Privacy Policy</h5>
+          <h5 className="pointer " onClick={()=>setRenderPrivacyPolicyPopUp(!renderPrivacyPolicyPopUp) }>Privacy Policy</h5>
           <h5>Terms of Use</h5>
           <h5>All Services</h5>
           <h5 className="block mb-10 min-[1000px]:hidden">
@@ -93,6 +95,7 @@ function End() {
         </section>
       </footer>
       {shouldAppLoad && <LoadingAnimation shouldFadeOut={false} />}
+      {renderPrivacyPolicyPopUp && <PrivacyPolicy closePopUp={setRenderPrivacyPolicyPopUp}/>}   
     </>
   );
 }
