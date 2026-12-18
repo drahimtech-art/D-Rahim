@@ -513,4 +513,31 @@ textarea:focus {
     transform: rotate(360deg);
   }
 }
+.privacy-policy-section p{
+  font-size: clamp(16px, 3vw, 19px); 
+  font-weight: 500;  
+}
+.privacy-policy-section h5{
+  font-size: clamp(18px, 3vw, 20px);
 
+}
+.privacy-policy-ul {
+  padding-left: 25px
+}
+.privacy-policy-ul li{
+  font-size: clamp(16px, 3vw, 19px);
+  font-weight: 500;
+}
+.privacy-policy-p-tag{
+  font-size: clamp(16px, 3vw, 19px);
+  font-weight: 500;
+}
+.privacy-policy-h5-tag{
+ font-size: clamp(18px, 3vw, 20px);
+}
+.privacy-policy-header-h5{
+ font-size: clamp(20px, 3vw, 24px);
+}
+.privacy-policy-active-date{
+ font-size: clamp(18.52px, 3vw, 20.82px);
+}
