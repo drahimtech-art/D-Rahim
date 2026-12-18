@@ -6,7 +6,7 @@ import LoadingAnimation from "../LoadingState/LoadingAnimation";
 function End() {
   const urlNavigator = useNavigate();
   const pagesConfigData = PagesConfigDataApi();
-  const { bookACallPage } = pagesConfigData;
+  const { bookACallPage, servicesPage } = pagesConfigData;
   const [shouldAppLoad, setShouldAppLoad] = useState<boolean>(false);
   const [renderPrivacyPolicyPopUp, setRenderPrivacyPolicyPopUp]= useState<boolean>(false);
   const serverPath = window.location.hash;
@@ -22,6 +22,13 @@ function End() {
       setShouldAppLoad(true);
     }
   }
+  function services() {
+    urlNavigator("/services", { replace: true });
+    if (serverPath != "#/services" && !servicesPage) {
+      setShouldAppLoad(true);
+    }
+  }
+
   return (
     <>
       <footer className="mt-20 min-[1000px]:mt-96 bg-primary-green lg:pl-10 lg:pr-10 pl-5 pr-5 pt-10 w-full overflow-hidden">
@@ -88,7 +95,7 @@ function End() {
           </h5>
           <h5 className="pointer " onClick={()=>setRenderPrivacyPolicyPopUp(!renderPrivacyPolicyPopUp) }>Privacy Policy</h5>
           <h5>Terms of Use</h5>
-          <h5>All Services</h5>
+          <h5 className="pointer " onClick={services}>All Services</h5>
           <h5 className="block mb-10 min-[1000px]:hidden">
             © {new Date().getFullYear()} D'RAHIM TECH INNOVATION
           </h5>
