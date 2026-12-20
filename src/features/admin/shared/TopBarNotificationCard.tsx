@@ -19,7 +19,7 @@ function TopBarNotificationCard({
   url: string;
   handleFailedBookingRetry: (notificationId: string, notificationActionId: string, url: string)=> void;
 }): React.ReactElement {
-  const retryIcon= useRef<HTMLimgelement | null>(null);
+  const retryIcon= useRef<HTMLImageElement | null>(null);
   //
   function handleRequstErrorBookingRetry(): void{
     if(!retryIcon.current) return;
