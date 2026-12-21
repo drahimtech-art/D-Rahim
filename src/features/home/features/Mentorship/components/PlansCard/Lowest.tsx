@@ -1,4 +1,4 @@
-import { usePaystackPayment } from "react-paystack";
+/*import { usePaystackPayment } from "react-paystack";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 function Lowest() {
@@ -66,7 +66,7 @@ function Lowest() {
         const data = await res.json();
         setReference(data.reference);
         */ // reference sent from backend
-
+        /*
         //
         setTimeout(() => {
           initializePayment({ onSuccess, onClose });
@@ -90,7 +90,8 @@ function Lowest() {
       console.log(error);
     }
     */
-    const data = {
+    /*  
+   const data = {
       email: "nwanoruovictory87@gmail.com",
       amount: 50000,
       orderId: "4352",
@@ -175,3 +176,4 @@ function Lowest() {
   );
 }
 export default Lowest;
+*/

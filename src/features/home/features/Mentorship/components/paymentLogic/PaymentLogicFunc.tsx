@@ -1,4 +1,4 @@
-import { usePaystackPayment } from "react-paystack";
+/*import { usePaystackPayment } from "react-paystack";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 export function MakePayment({
@@ -75,4 +75,4 @@ export function MakePayment({
     }
   };
   handlePayment();
-}
+}*/
