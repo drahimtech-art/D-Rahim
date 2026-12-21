@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite"; //
 export default defineConfig({
-  base: "/D-Rahim/",
+  base: "/",
   plugins: [
     tailwindcss(), // This makes Tailwind "see" your classes
   ],
