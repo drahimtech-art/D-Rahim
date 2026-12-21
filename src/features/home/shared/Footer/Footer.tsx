@@ -94,7 +94,7 @@ function End() {
             © {new Date().getFullYear()} D'RAHIM TECH INNOVATION
           </h5>
           <h5 className="pointer " onClick={()=>setRenderPrivacyPolicyPopUp(!renderPrivacyPolicyPopUp) }>Privacy Policy</h5>
-          <h5 className="pointer " onClick={services}>Terms of Use</h5>
+          <h5 className="pointer " onClick={()=>setRenderPrivacyPolicyPopUp(!renderPrivacyPolicyPopUp) }>Terms of Use</h5>
           <h5 className="pointer " onClick={services}>All Services</h5>
           <h5 className="block mb-10 min-[1000px]:hidden">
             © {new Date().getFullYear()} D'RAHIM TECH INNOVATION
