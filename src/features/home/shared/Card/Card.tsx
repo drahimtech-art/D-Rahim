@@ -107,7 +107,6 @@ function Card({
         />
       )}
       {shouldLoad && <LoadingAnimation shouldFadeOut={false} />}
-    </>
-  );
+    </>  );
 }
 export default Card;

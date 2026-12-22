@@ -9,7 +9,7 @@ function End() {
   const { bookACallPage, servicesPage } = pagesConfigData;
   const [shouldAppLoad, setShouldAppLoad] = useState<boolean>(false);
   const [renderPrivacyPolicyPopUp, setRenderPrivacyPolicyPopUp]= useState<boolean>(false);
-  const serverPath = window.location.hash;
+  const serverPath = window.location.pathname;
   /**
          function contact() {
     urlNavigator("/contact", { replace: true });
@@ -18,13 +18,13 @@ function End() {
         */
   function bookACall() {
     urlNavigator("/book/call", { replace: true });
-    if (serverPath != "#/book/call" && !bookACallPage) {
+    if (serverPath != "/book/call" && !bookACallPage) {
       setShouldAppLoad(true);
     }
   }
   function services() {
     urlNavigator("/services", { replace: true });
-    if (serverPath != "#/services" && !servicesPage) {
+    if (serverPath != "/services" && !servicesPage) {
       setShouldAppLoad(true);
     }
   }

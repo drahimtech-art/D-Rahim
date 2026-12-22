@@ -7,7 +7,7 @@ type MenuControl = {
   setMenuControl: React.Dispatch<React.SetStateAction<boolean>>;
 };
 function Menu(props: MenuControl) {
-  const serverPath = window.location.hash;
+  const serverPath = window.location.pathname;
   const urlNavigator = useNavigate();
   const pagesConfigData = PagesConfigDataApi();
   const { workPage, servicesPage, aboutPage, mentorshipPage, bookACallPage } =
@@ -15,7 +15,7 @@ function Menu(props: MenuControl) {
   const [shouldAppLoad, setShouldAppLoad] = useState<boolean>(false);
   function services() {
     urlNavigator("/services", { replace: true });
-    if (serverPath != "#/services" && !servicesPage) {
+    if (serverPath != "/services" && !servicesPage) {
       setShouldAppLoad(true);
     } else {
       props.setMenuControl(false);
@@ -23,7 +23,7 @@ function Menu(props: MenuControl) {
   }
   function work() {
     urlNavigator("/", { replace: true });
-    if (serverPath != "/" && serverPath != "#/" && !workPage) {
+    if (serverPath != "/" && serverPath != "/" && !workPage) {
       setShouldAppLoad(true);
     } else {
       props.setMenuControl(false);
@@ -31,7 +31,7 @@ function Menu(props: MenuControl) {
   }
   function about() {
     urlNavigator("/about", { replace: true });
-    if (serverPath != "#/about" && !aboutPage) {
+    if (serverPath != "/about" && !aboutPage) {
       setShouldAppLoad(true);
     } else {
       props.setMenuControl(false);
@@ -39,7 +39,7 @@ function Menu(props: MenuControl) {
   }
   function mentorship() {
     urlNavigator("/mentorship", { replace: true });
-    if (serverPath != "#/mentorship" && !mentorshipPage) {
+    if (serverPath != "/mentorship" && !mentorshipPage) {
       setShouldAppLoad(true);
     }
   }
@@ -55,7 +55,7 @@ function Menu(props: MenuControl) {
     **/
   function bookACall() {
     urlNavigator("/book/call", { replace: true });
-    if (serverPath != "#/book/call" && !bookACallPage) {
+    if (serverPath != "/book/call" && !bookACallPage) {
       setShouldAppLoad(true);
     } else {
       props.setMenuControl(false);

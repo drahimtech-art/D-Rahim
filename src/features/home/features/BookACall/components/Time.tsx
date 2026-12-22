@@ -26,7 +26,7 @@ function Time({
     { hour: 7, minite: 0, dayPeriod: "AM", state: false, selected: false },
     { hour: 7, minite: 30, dayPeriod: "AM", state: false, selected: false },
     { hour: 8, minite: 0, dayPeriod: "AM", state: false, selected: false },
-    { hour: 7, minite: 30, dayPeriod: "AM", state: false, selected: false },
+    { hour: 8, minite: 30, dayPeriod: "AM", state: false, selected: false },
     { hour: 9, minite: 0, dayPeriod: "AM", state: false, selected: false },
     { hour: 9, minite: 40, dayPeriod: "AM", state: false, selected: false },
     { hour: 11, minite: 0, dayPeriod: "AM", state: false, selected: false },

@@ -13,7 +13,7 @@ function Top() {
   const [menuControl, setMenuControl] = useState<boolean>(false);
   const [mountMenuBar, setMountMenuBar] = useState<boolean>(false);
   const [shouldAppLoad, setShouldAppLoad] = useState<boolean>(false);
-  const serverPath = window.location.hash.trim();
+  const serverPath = window.location.pathname.trim();
   const workRef = useRef<HTMLSpanElement | null>(null);
   const servicesRef = useRef<HTMLSpanElement | null>(null);
   const aboutRef = useRef<HTMLSpanElement | null>(null);
@@ -24,31 +24,31 @@ function Top() {
   const urlNavigator = useNavigate();
   function services() {
     urlNavigator("/services", { replace: true });
-    if (serverPath != "#/services" && !servicesPage) {
+    if (serverPath != "/services" && !servicesPage) {
       setShouldAppLoad(true);
     }
   }
   function work() {
     urlNavigator("/", { replace: true });
-    if (serverPath != "/" && serverPath != "#/" && !workPage) {
+    if (serverPath != "/" && serverPath != "/" && !workPage) {
       setShouldAppLoad(true);
     }
   }
   function about() {
     urlNavigator("/about", { replace: true });
-    if (serverPath != "#/about" && !aboutPage) {
+    if (serverPath != "/about" && !aboutPage) {
       setShouldAppLoad(true);
     }
   }
   function mentorship() {
     urlNavigator("/mentorship", { replace: true });
-    if (serverPath != "#/mentorship" && !mentorshipPage) {
+    if (serverPath != "/mentorship" && !mentorshipPage) {
       setShouldAppLoad(true);
     }
   }
   function contact() {
     urlNavigator("/book/call", { replace: true });
-    if (serverPath != "#/book/call" && !bookACallPage) {
+    if (serverPath != "/book/call" && !bookACallPage) {
       setShouldAppLoad(true);
     }
   }
@@ -127,7 +127,7 @@ function Top() {
   //
   useEffect(() => {
     switch (serverPath) {
-      case "#/":
+      case "/":
         setIsNotInMainPages(false);
         break;
       case "/":
@@ -136,19 +136,19 @@ function Top() {
       case "":
         setIsNotInMainPages(false);
         break;
-      case "#/services":
+      case "/services":
         setIsNotInMainPages(false);
         break;
-      case "#/about":
+      case "/about":
         setIsNotInMainPages(false);
         break;
-      case "#/mentorship":
+      case "/mentorship":
         setIsNotInMainPages(false);
         break;
-      case "#/book/call":
+      case "/book/call":
         setIsNotInMainPages(false);
         break;
-      case "#/schedule/call":
+      case "/schedule/call":
         setIsNotInMainPages(false);
         break;
       default:

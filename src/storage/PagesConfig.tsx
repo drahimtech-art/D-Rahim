@@ -144,12 +144,12 @@ export function PagesConfigProvider({
   useEffect(() => {
     if (visitedClientData) return;
     if (
-      location.hash !== "" &&
-      location.hash !== "#/" &&
-      location.hash !== "#/services" &&
-      location.hash !== "#/about" &&
-      location.hash !== "#/mentorship" &&
-      location.hash !== "#/book/call"
+      location.pathname !== "" &&
+      location.pathname !== "/" &&
+      location.pathname !== "/services" &&
+      location.pathname !== "/about" &&
+      location.pathname !== "/mentorship" &&
+      location.pathname !== "/book/call"
     )
       return;
     const userId = crypto.randomUUID();

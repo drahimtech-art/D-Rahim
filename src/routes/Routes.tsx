@@ -1,4 +1,4 @@
-import { createHashRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import { StudentsContextProvider } from "../storage/StudentsApi";
 import ScrollToTop from "./components/ScrollToTop";
@@ -63,7 +63,7 @@ const AccessAuth = lazy(
 const ValidateAdminRoute = lazy(() => import("../auth/ValidateAdminRoute"));
 const AdminConfigProvider = lazy(() => import("../storage/AdminConfig"));
 function Routes() {
-  const routes = createHashRouter([
+  const routes = createBrowserRouter([
     {
       path: "/",
       element: <ScrollToTop />,
