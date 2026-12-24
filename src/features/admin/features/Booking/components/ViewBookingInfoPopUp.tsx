@@ -2,7 +2,7 @@ import userIcon from "/images/icons/blueUser-icon.png"
 import doubleQuotesUp from "/images/icons/doubleQuotes-up.png"
 import doubleQuotesDown from "/images/icons/doubleQuotes-down.png"
 import type { BookingData } from "../../../../../storage/AdminConfig";
-function ViewBookingInfoPopUp({closePopUp, data, postBookingConfirmationRequst, isRequstSent, setIsRescheduleEmail, setRenderRejectionType }:{closePopUp: (state: boolean)=> void, data: BookingData, postBookingConfirmationRequst: ()=> void, isRequstSent: boolean, setIsRescheduleEmail: React.Dispath<React.SetStateAction<boolean>>, setRenderRejectionType: React.Dispath<React.SetStateAction<boolean>>}):React.ReactElement{ 
+function ViewBookingInfoPopUp({closePopUp, data, postBookingConfirmationRequst, isRequstSent, setIsRescheduleEmail, setRenderRejectionType }:{closePopUp: (state: boolean)=> void, data: BookingData, postBookingConfirmationRequst: ()=> void, isRequstSent: boolean, setIsRescheduleEmail: React.Dispatch<React.SetStateAction<boolean>>, setRenderRejectionType: React.Dispatch<React.SetStateAction<boolean>>}):React.ReactElement{ 
 
 return (<div className="w-full h-screen fixed bodyMaxSizing bg-[#41404028] top-0 left-0 right-0 z-10" onClick={(e)=>{ e.stopPropagation(); closePopUp(false)}}>
   <div className="w-full h-full  flex justify-center items-center  ">
