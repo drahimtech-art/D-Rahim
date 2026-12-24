@@ -1,6 +1,6 @@
 imports userIcon from "/images/icons/blueUser-icon.png"
-import doubleQuotesUp from "images/icons/doubleQuotes-up.png"
-import doubleQuotesDown from "images/icons/doubleQuotes-down.png"
+import doubleQuotesUp from "/images/icons/doubleQuotes-up.png"
+import doubleQuotesDown from "/images/icons/doubleQuotes-down.png"
 import type { BookingData } from "../../../../../storage/AdminConfig";
 function ViewBookingInfoPopUp({closePopUp, data, postBookingConfirmationRequst, isRequstSent, setIsRescheduleEmail, setRenderRejectionType }:{closePopUp: (state: boolean)=> void, data: BookingData, postBookingConfirmationRequst: ()=> void, isRequstSent: boolean, setIsRescheduleEmail: React.Dispath<React.SetStateAction<boolean>>, setRenderRejectionType: React.Dispath<React.SetStateAction<boolean>>}):React.ReactElement{ 
 
