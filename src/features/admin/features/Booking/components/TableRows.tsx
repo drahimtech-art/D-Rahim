@@ -2,12 +2,14 @@ import {useState} from "react";
 import menuIcon from "/images/icons/DotsThreeOutlineVertical.png";
 import type { BookingData } from "../../../../../storage/AdminConfig";
 import RejectBookingPopUp from "./RejectBookingPopUp";
+import ViewBookingInfoPopUp from "./ViewBookingInfoPopUp";
 import { postRequstRejectClientBooking, postRequstRescheduleClientBooking, postRequstConfirmClientBooking } from "../api/Api"
 function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: BookingData, handleUpdatedBookingInfoWithBookingId: (id: string, bookingData: BookingData)=> void }): React.ReactElement {
   const [renderActionBarMenu, setRenderActionBarMenu]= useState<boolean>(false);
   const [renderRejectionType, setRenderRejectionType]= useState<boolean>(false); 
   const [isRequstSent, setIsRequstSent]= useState<boolean>(false);
   const [isRescheduleEmail, setIsRescheduleEmail]= useState<boolean>(false);
+  const [renderBookingPopUpInfo, setRenderBookingPopUpInfo]= useState<boolean>(false);
   //
   function postBookingRejectionRequst(reasonForRejectionIndex: number): void{
   if(isRequstSent) return alert("can't process you have an ungoing requst");
@@ -19,7 +21,7 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
       alert(res.message);
       handleUpdatedBookingInfoWithBookingId(data._id, {...data, status: "Cancelled"});
       console.log(res);
-    }).catch((err)=>{ setIsRequstSent(false); console.log(err)});
+    }).catch((err)=>{ setIsRequstSent(false); console.log(err); alert(`${err}`);});
   };
   //
   function postBookingRescheduleRequst(reasonForRejectionIndex: number): void{
@@ -32,7 +34,7 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
         alert(res.message);
         handleUpdatedBookingInfoWithBookingId(data._id, {...data, status: "Cancelled"});
         console.log(res);
-      }).catch((err)=>{ setIsRequstSent(false); console.log(err)});
+      }).catch((err)=>{ setIsRequstSent(false); console.log(err); alert(`${err}`)});
    };
    //
    function postBookingConfirmationRequst(){
@@ -45,11 +47,11 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
         setRenderActionBarMenu(false);
         handleUpdatedBookingInfoWithBookingId(data._id, {...data, status: "Confirmed"});
         console.log(res);
-      }).catch((err)=>{ setIsRequstSent(false); console.log(err)});
+      }).catch((err)=>{ setIsRequstSent(false); console.log(err); alert(`${err}`)});
    }
    return(
     <>
-      <article className="w-full w-100 min-h-[80px] max-h-[80px] grid grid-cols-[20%_25%_20%_12%_13%_10%]">
+      <article className="w-full w-100 pointer min-h-[80px] max-h-[80px] grid grid-cols-[20%_25%_20%_12%_13%_10%]" onClick={()=> setRenderBookingPopUpInfo(!renderBookingPopUpInfo)}>
       {/**name/email */}
       <section className="pl-2.5 pr-2.5 pt-3.5 pb-3.5   border border-t-0 border-[#ebe8e8]  flex flex-col justify-start ">
         <h5 className="font-inter text-[16px] font-normal text-[#1C1C1E] line-clamp-1">
@@ -108,7 +110,7 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
       {/**action */}
      <div className="pl-2.5 pr-2.5 border border-l-0 border-t-0 border-[#ebe8e8]  flex justify-center items-center relative">
       <section className="pl-2.5 pr-2.5 border border-l-0 border-t-0 border-[#ebe8e8]  flex justify-center items-center">
-        <img className="w-[24px] h-[24px] pointer" onClick={()=> setRenderActionBarMenu(!renderActionBarMenu)} src={menuIcon}></img>
+        <img className="w-[24px] h-[24px] pointer" onClick={(e)=>{ e.stopPropagation(); setRenderActionBarMenu(!renderActionBarMenu)}} src={menuIcon}></img>
       </section>
       {renderActionBarMenu && 
             <div className=" absolute z-10 w-[120px] h-fit bg-[#757575] mt-40 flex flex-col gap-[8px] items-center pl-6.25 pr-6.25 pt-3.25 pb-3.25 rounded-[10px] right-0">
@@ -160,6 +162,7 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
       ></div>
       }
        {renderRejectionType && <RejectBookingPopUp  closePopUp={setRenderRejectionType} postBookingRejectionRequst={postBookingRejectionRequst} postBookingRescheduleRequst={postBookingRescheduleRequst} isRescheduleEmail={isRescheduleEmail} />}
+       {renderBookingPopUpInfo && <ViewBookingInfoPopUp closePopUp={setRenderBookingPopUpInfo} data={data} postBookingConfirmationRequst={postBookingConfirmationRequst} isRequstSent={isRequstSent} setIsRescheduleEmail={setIsRescheduleEmail} setRenderRejectionType={setRenderRejectionType} />}
     </>
   );
 }
