@@ -48,7 +48,7 @@ function PrivacyPolicy({closePopUp}:{closePopUp: (state: boolean)=> void}): Reac
               <div className=" overflow-y-scroll  min-w-full h-full scroll-container pr-5 ">
                 <div className=" pointer ">
                   <div className="flex w-full justify-end pointer sticky top-0 ">
-                    <span className="w-fit h-fit pt-4 pb-1 pl-0.5 pr-0.5 bg-[#ece8e833] rounded-full"
+                    <span className="w-fit h-fit p-3 bg-[#ece8e833] rounded-full"
                         onClick={()=>{ closePopUp(false);}}
                      >
                       <i className="fa fa-xmark min-[1000px]:text-[2rem] text-[1.5rem]  pointer"></i>
