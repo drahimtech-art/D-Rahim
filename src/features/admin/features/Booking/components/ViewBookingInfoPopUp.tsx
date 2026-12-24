@@ -6,10 +6,10 @@ function ViewBookingInfoPopUp({closePopUp, data, postBookingConfirmationRequst, 
 
 return (<div className="w-full h-screen fixed bodyMaxSizing bg-[#41404028] top-0 left-0 right-0 z-10" onClick={(e)=>{ e.stopPropagation(); closePopUp(false)}}>
   <div className="w-full h-full  flex justify-center items-center  ">
-    <div className="flex flex-col gap-[42px] w-full max-w-[877px] h-[80%] max-h-[756px] p-[50px] bg-[white] rounded-[50px] z-50 " onClick={(e)=> e.stopPropagation()}>
+    <div className="flex flex-col gap-[42px] w-full max-w-[877px] h-[85%] max-h-[600px] overflow-hidden p-[50px] bg-[white] rounded-[50px] z-50 " onClick={(e)=> e.stopPropagation()}>
       <header className="w-full flex ">
         <h5 className="font-semibold text-[30px] font-inter">Project Overview</h5>
-        <i className="fa fa-xmark ml-auto text-[28px] " onClick={()=> closePopUp(false)}></i>
+        <i className="fa fa-xmark ml-auto text-[28px] pointer" onClick={()=> closePopUp(false)}></i>
       </header>
       <section className="w-full flex items-center gap-[10px]">
        <div className="w-fit h-fit rounded-full ">
@@ -24,14 +24,16 @@ return (<div className="w-full h-screen fixed bodyMaxSizing bg-[#41404028] top-0
         <div className="w-fit h-fit -mb-2-">
           <img className="w-fit h-fit" src={doubleQuotesDown} />
         </div>
-         <div className="w-full relative h-fit min-w-0 min-h-[70px] overflow-hidden flex pl-[70px] pr-[70px] ">
-           <p className="font-normal font-inter text-[16px] text-wrap text-gray-700 ">{data.aboutProject}</p>
-         </div>
+         <div className="w-full relative h-fit min-w-0 max-h-[100px] overflow-hidden flex pl-[70px] pr-[70px] ">
+          <div className="w-full h-full overflow-y-auto"> 
+            <p className="font-normal font-inter text-[16px] text-wrap text-gray-700 ">{data.aboutProject}</p>
+          </div>   
+        </div>
         <div className="w-fit h-fit ml-auto">
           <img className="w-fit h-fit" src={doubleQuotesUp} />
         </div>
       </section>
-      <section className="w-full flex justify-center mt-[53px]">
+      <section className="w-full flex justify-center mt-auto ">
         <div className=" flex gap-[21px]">
           <button className=" w-[150px] h-[40px] p-[12px] rounded-[30px] bg-[#2BC035] border-2 border-[#D9D9D9] transition-all hover:bg-[#8FC0B2]  flex justify-center items-center pointer"
             onClick={()=>{

@@ -109,7 +109,7 @@ function TableRows({ data, handleUpdatedBookingInfoWithBookingId }: { data: Book
       </section>
       {/**action */}
      <div className="pl-2.5 pr-2.5 border border-l-0 border-t-0 border-[#ebe8e8]  flex justify-center items-center relative">
-      <section className="pl-2.5 pr-2.5 border border-l-0 border-t-0 border-[#ebe8e8]  flex justify-center items-center">
+      <section className="pl-2.5 pr-2.5  flex justify-center items-center">
         <img className="w-[24px] h-[24px] pointer" onClick={(e)=>{ e.stopPropagation(); setRenderActionBarMenu(!renderActionBarMenu)}} src={menuIcon}></img>
       </section>
       {renderActionBarMenu && 
