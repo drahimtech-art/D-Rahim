@@ -3,7 +3,7 @@ function AboutSubHeadText() {
     <article className="mt-10 sm:mt-27.25 lg:pl-10 lg:pr-10 pl-5 pr-5">
       <section className="w-full">
         <h5 className="w-full sm:w-[80%] sm:max-w-274.25 font-inter ourWorkHeadMenu">
-          We are <strong>D'RAHHIM TECH INNOVATION</strong>, A Digital Product
+          We are <strong>D'RAHIM TECH INNOVATION</strong>, A Digital Product
           Design & Branding Agency. As a team of Designers, Business Analysts,
           Strategists, Content Writers, and Project Managers, we collaborate on
           a result-oriented design process. Proud to be a long-term partner of
