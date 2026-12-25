@@ -9,7 +9,7 @@ function OurTerms() {
     <article className="mt-10 min-[1000px]:mt-27.25 min-[1000px]:pl-10 min-[1000px]:pr-10 pl-5 pr-5 w-full">
       <span>
         <h5 className="fontPoppins font-semibold font-size-heading">
-          Our Teams
+          Our Team
         </h5>
       </span>
       <div className="mt-10 min-[1000px]:mt-15 flex flex-wrap min-[1000px]:grid min-[1000px]:grid-cols-3 min-[1000px]:max-h-203 justify-evenly gap-10">
